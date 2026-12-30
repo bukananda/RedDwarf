@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/warmer_visual.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_warmer.glb" id="2_on"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_warmer_off.glb" id="3_off"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_warmer_broken.glb" id="4_broken"]
+
+[node name="WarmerVisual" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="OnModel" parent="." instance=ExtResource("2_on")]
+visible = false
+
+[node name="OffModel" parent="." instance=ExtResource("3_off")]
+
+[node name="BrokenModel" parent="." instance=ExtResource("4_broken")]
+visible = false

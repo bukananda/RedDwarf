@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flora_spora_getar.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/flora_spora_getar_01.glb" id="2_normal"]
+[ext_resource type="PackedScene" path="res://assets/models/flora_spora_getar_01_released.glb" id="3_released"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sensor"]
+radius = 1.95
+
+[node name="FloraSporaGetar01" type="Node3D"]
+script = ExtResource("1_script")
+variant = 1
+
+[node name="NormalModel" parent="." instance=ExtResource("2_normal")]
+
+[node name="ReleasedModel" parent="." instance=ExtResource("3_released")]
+visible = false
+
+[node name="ImpactSensor" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ImpactSensor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("SphereShape3D_sensor")
+
+[node name="SporeCloudParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+emitting = false
+amount = 84
+lifetime = 3.2
+visibility_aabb = AABB(-6.5, -1.5, -6.5, 13.0, 7.5, 13.0)
+
+[node name="SporeEjectParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+emitting = false
+amount = 48
+lifetime = 1.15
+one_shot = true
+explosiveness = 0.88
+visibility_aabb = AABB(-5.0, -1.0, -5.0, 10.0, 6.5, 10.0)
+
+[node name="SporeMistLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+visible = false
+light_color = Color(0.95, 0.64, 0.16, 1)
+light_energy = 1.65
+omni_range = 7.5
+shadow_enabled = false
+
+[node name="RuptureAudio" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+unit_size = 5.0
+max_distance = 32.0

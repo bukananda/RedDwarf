@@ -1,0 +1,39 @@
+# Godot 4
+.godot/
+.import/
+export_credentials.cfg
+export_templates/
+*.translation
+
+# Godot / PC Build Outputs
+*.exe
+*.x86_64
+*.pck
+*.zip
+*.dmg
+*.app/
+*.apk
+*.aab
+
+# Blender backups & cache
+*.blend1
+*.blend2
+*.blend@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local tool / agent / cloud directories
+.agents/
+.aws/
+.codex/
+
+# Editor & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

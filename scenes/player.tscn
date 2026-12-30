@@ -1,0 +1,346 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://assets/models/char_astronaut.glb" id="2_astronaut"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_flashlight.glb" id="3_flashlight"]
+[ext_resource type="PackedScene" path="res://scenes/radar_device.tscn" id="4_radar_dev"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_oxygen_canister.glb" id="5_oxygen_prop"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_battery.glb" id="6_battery_pad"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_black_box.glb" id="7_blackbox_prop"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_water_bottle.glb" id="8_water_prop"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_medkit.glb" id="9_medkit_prop"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_rover_case.glb" id="10_rover_case_prop"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_rover_aki.glb" id="11_rover_aki_prop"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_fuel_can.glb" id="12_fuel_can_prop"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_flare_gun.glb" id="13_flare_prop"]
+[ext_resource type="PackedScene" path="res://scenes/warmer_visual.tscn" id="14_warmer_prop"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_flashlight_broken.glb" id="15_flashlight_broken"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_battery_broken.glb" id="16_battery_broken"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_rover_aki_broken.glb" id="17_rover_aki_broken"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_toolbox.glb" id="18_toolbox_prop"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_antidote.glb" id="19_antidote_prop"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_tutorial_book.glb" id="20_tutorial_book_prop"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_revival.glb" id="21_revival_prop"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+resource_local_to_scene = true
+radius = 0.35
+height = 1.8
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_sync"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:head_pitch")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:flashlight_on")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:is_crouching")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:has_flashlight")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath(".:health")
+properties/6/spawn = true
+properties/6/replication_mode = 1
+properties/7/path = NodePath(".:oxygen")
+properties/7/spawn = true
+properties/7/replication_mode = 1
+properties/8/path = NodePath(".:has_radar")
+properties/8/spawn = true
+properties/8/replication_mode = 2
+properties/9/path = NodePath(".:active_item")
+properties/9/spawn = true
+properties/9/replication_mode = 2
+properties/10/path = NodePath(".:has_oxygen_canister")
+properties/10/spawn = true
+properties/10/replication_mode = 2
+properties/11/path = NodePath(".:flashlight_battery")
+properties/11/spawn = true
+properties/11/replication_mode = 1
+properties/12/path = NodePath(".:radar_battery")
+properties/12/spawn = true
+properties/12/replication_mode = 1
+properties/13/path = NodePath(".:radar_on")
+properties/13/spawn = true
+properties/13/replication_mode = 2
+properties/14/path = NodePath(".:has_backpack")
+properties/14/spawn = true
+properties/14/replication_mode = 2
+properties/15/path = NodePath(".:inventory_data")
+properties/15/spawn = true
+properties/15/replication_mode = 2
+properties/16/path = NodePath(".:active_slot")
+properties/16/spawn = true
+properties/16/replication_mode = 2
+properties/17/path = NodePath(".:has_battery_pack")
+properties/17/spawn = true
+properties/17/replication_mode = 2
+properties/18/path = NodePath(".:has_black_box")
+properties/18/spawn = true
+properties/18/replication_mode = 2
+properties/19/path = NodePath(".:slot_o2_data")
+properties/19/spawn = true
+properties/19/replication_mode = 2
+properties/20/path = NodePath(".:is_dead")
+properties/20/spawn = true
+properties/20/replication_mode = 2
+properties/21/path = NodePath(".:has_water_bottle")
+properties/21/spawn = true
+properties/21/replication_mode = 2
+properties/22/path = NodePath(".:hydration")
+properties/22/spawn = true
+properties/22/replication_mode = 1
+properties/23/path = NodePath(".:poison_level")
+properties/23/spawn = true
+properties/23/replication_mode = 1
+properties/24/path = NodePath(".:slot_water_data")
+properties/24/spawn = true
+properties/24/replication_mode = 2
+properties/25/path = NodePath(".:slot_toxic_data")
+properties/25/spawn = true
+properties/25/replication_mode = 2
+properties/26/path = NodePath(".:has_medkit")
+properties/26/spawn = true
+properties/26/replication_mode = 2
+properties/27/path = NodePath(".:dead_loot_json")
+properties/27/spawn = true
+properties/27/replication_mode = 2
+properties/28/path = NodePath(".:cold")
+properties/28/spawn = true
+properties/28/replication_mode = 1
+properties/29/path = NodePath(".:immortal")
+properties/29/spawn = true
+properties/29/replication_mode = 2
+properties/30/path = NodePath(".:allow_debug_fly")
+properties/30/spawn = true
+properties/30/replication_mode = 2
+properties/31/path = NodePath(".:debug_fly")
+properties/31/spawn = true
+properties/31/replication_mode = 2
+properties/32/path = NodePath(".:backpack_level")
+properties/32/spawn = true
+properties/32/replication_mode = 2
+properties/33/path = NodePath(".:stowed_heavy_item")
+properties/33/spawn = true
+properties/33/replication_mode = 2
+properties/34/path = NodePath(".:has_rover_case")
+properties/34/spawn = true
+properties/34/replication_mode = 2
+properties/35/path = NodePath(".:is_driving_rover")
+properties/35/spawn = true
+properties/35/replication_mode = 2
+properties/36/path = NodePath(".:active_rover_path")
+properties/36/spawn = true
+properties/36/replication_mode = 2
+properties/37/path = NodePath(".:has_rover_aki")
+properties/37/spawn = true
+properties/37/replication_mode = 2
+properties/38/path = NodePath(".:has_fuel_can")
+properties/38/spawn = true
+properties/38/replication_mode = 2
+properties/39/path = NodePath(".:has_flare_gun")
+properties/39/spawn = true
+properties/39/replication_mode = 2
+properties/40/path = NodePath(".:has_warmer")
+properties/40/spawn = true
+properties/40/replication_mode = 2
+properties/41/path = NodePath(".:warmer_on")
+properties/41/spawn = true
+properties/41/replication_mode = 2
+properties/42/path = NodePath(".:warmer_battery")
+properties/42/spawn = true
+properties/42/replication_mode = 1
+properties/43/path = NodePath(".:is_passenger_rover")
+properties/43/spawn = true
+properties/43/replication_mode = 2
+properties/44/path = NodePath(".:slot_tool_batteries")
+properties/44/spawn = true
+properties/44/replication_mode = 1
+properties/45/path = NodePath(".:slot_tool_power")
+properties/45/spawn = true
+properties/45/replication_mode = 1
+properties/46/path = NodePath(".:slot_tool_broken")
+properties/46/spawn = true
+properties/46/replication_mode = 1
+properties/47/path = NodePath(".:flashlight_broken")
+properties/47/spawn = true
+properties/47/replication_mode = 2
+properties/48/path = NodePath(".:radar_broken")
+properties/48/spawn = true
+properties/48/replication_mode = 2
+properties/49/path = NodePath(".:warmer_broken")
+properties/49/spawn = true
+properties/49/replication_mode = 2
+properties/50/path = NodePath(".:slot_tool_shock")
+properties/50/spawn = true
+properties/50/replication_mode = 1
+properties/51/path = NodePath(".:battery_broken")
+properties/51/spawn = true
+properties/51/replication_mode = 2
+properties/52/path = NodePath(".:rover_aki_broken")
+properties/52/spawn = true
+properties/52/replication_mode = 2
+properties/53/path = NodePath(".:flashlight_shocking")
+properties/53/spawn = true
+properties/53/replication_mode = 2
+properties/54/path = NodePath(".:radar_shocking")
+properties/54/spawn = true
+properties/54/replication_mode = 2
+properties/55/path = NodePath(".:warmer_shocking")
+properties/55/spawn = true
+properties/55/replication_mode = 2
+properties/56/path = NodePath(".:battery_shocking")
+properties/56/spawn = true
+properties/56/replication_mode = 2
+properties/57/path = NodePath(".:rover_aki_shocking")
+properties/57/spawn = true
+properties/57/replication_mode = 2
+properties/58/path = NodePath(".:has_toolbox")
+properties/58/spawn = true
+properties/58/replication_mode = 2
+properties/59/path = NodePath(".:has_antidote")
+properties/59/spawn = true
+properties/59/replication_mode = 2
+properties/60/path = NodePath(".:has_tutorial_book")
+properties/60/spawn = true
+properties/60/replication_mode = 2
+properties/61/path = NodePath(".:has_revival")
+properties/61/spawn = true
+properties/61/replication_mode = 2
+properties/62/path = NodePath(".:dropship_aboard")
+properties/62/spawn = true
+properties/62/replication_mode = 2
+properties/63/path = NodePath(".:dropship_local_pos")
+properties/63/spawn = true
+properties/63/replication_mode = 1
+properties/64/path = NodePath(".:action_anim_seq")
+properties/64/spawn = true
+properties/64/replication_mode = 2
+properties/65/path = NodePath(".:action_anim_kind")
+properties/65/spawn = true
+properties/65/replication_mode = 2
+
+[node name="Player" type="CharacterBody3D" groups=["radar_astronauts"]]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="AstronautModel" parent="." instance=ExtResource("2_astronaut")]
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+fov = 75.0
+far = 2600.0
+
+[node name="ThirdPersonArm" type="SpringArm3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 0.990268, 0.139173, 0, -0.139173, 0.990268, 0.44, 0.24, 0)
+spring_length = 2.6
+margin = 0.2
+
+[node name="ThirdPersonCamera" type="Camera3D" parent="Head/ThirdPersonArm"]
+fov = 75.0
+far = 2600.0
+
+[node name="FlashlightModel" parent="Head" instance=ExtResource("3_flashlight")]
+transform = Transform3D(0.996195, 0, 0.0871557, 0.004565, 0.99863, -0.052176, -0.087036, 0.052336, 0.99483, 0.21, -0.17, -0.34)
+
+[node name="FlashlightBrokenModel" parent="Head" instance=ExtResource("15_flashlight_broken")]
+transform = Transform3D(0.996195, 0, 0.0871557, 0.004565, 0.99863, -0.052176, -0.087036, 0.052336, 0.99483, 0.21, -0.17, -0.34)
+visible = false
+
+[node name="RadarModel" parent="Head" instance=ExtResource("4_radar_dev")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.15, -0.34)
+visible = false
+
+[node name="OxygenModel" parent="Head" instance=ExtResource("5_oxygen_prop")]
+transform = Transform3D(0.95, 0, 0.312, 0, 1, 0, -0.312, 0, 0.95, 0.24, -0.22, -0.38)
+visible = false
+
+[node name="BatteryModel" parent="Head" instance=ExtResource("6_battery_pad")]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 0.22, -0.2, -0.36)
+visible = false
+
+[node name="BatteryBrokenModel" parent="Head" instance=ExtResource("16_battery_broken")]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 0.22, -0.2, -0.36)
+visible = false
+
+[node name="BlackBoxModel" parent="Head" instance=ExtResource("7_blackbox_prop")]
+transform = Transform3D(0.54, 0, -0.098, 0.012, 0.546, 0.065, 0.097, -0.066, 0.538, 0, -0.34, -0.52)
+visible = false
+
+[node name="WaterBottleModel" parent="Head" instance=ExtResource("8_water_prop")]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, 0.22, -0.20, -0.36)
+visible = false
+
+[node name="MedkitModel" parent="Head" instance=ExtResource("9_medkit_prop")]
+transform = Transform3D(0.66, 0, 0.28, 0, 0.72, 0, -0.28, 0, 0.66, 0.24, -0.24, -0.38)
+visible = false
+
+[node name="RoverCaseModel" parent="Head" instance=ExtResource("10_rover_case_prop")]
+transform = Transform3D(0.56, 0, -0.23, 0, 0.60, 0, 0.23, 0, 0.56, 0.24, -0.22, -0.38)
+visible = false
+
+[node name="RoverAkiModel" parent="Head" instance=ExtResource("11_rover_aki_prop")]
+transform = Transform3D(0.70, 0, -0.26, 0, 0.72, 0, 0.26, 0, 0.70, 0.24, -0.24, -0.40)
+visible = false
+
+[node name="RoverAkiBrokenModel" parent="Head" instance=ExtResource("17_rover_aki_broken")]
+transform = Transform3D(0.70, 0, -0.26, 0, 0.72, 0, 0.26, 0, 0.70, 0.24, -0.24, -0.40)
+visible = false
+
+[node name="FuelCanModel" parent="Head" instance=ExtResource("12_fuel_can_prop")]
+transform = Transform3D(0.74, 0, -0.22, 0, 0.76, 0, 0.22, 0, 0.74, 0.24, -0.24, -0.40)
+visible = false
+
+[node name="FlareGunModel" parent="Head" instance=ExtResource("13_flare_prop")]
+transform = Transform3D(0.92, 0, -0.24, 0, 0.94, 0, 0.24, 0, 0.92, 0.22, -0.18, -0.36)
+visible = false
+
+[node name="WarmerModel" parent="Head" instance=ExtResource("14_warmer_prop")]
+transform = Transform3D(0.92, 0, 0.28, 0, 0.95, 0, -0.28, 0, 0.92, 0.22, -0.20, -0.36)
+visible = false
+
+[node name="ToolboxModel" parent="Head" instance=ExtResource("18_toolbox_prop")]
+transform = Transform3D(0.74, 0, -0.24, 0, 0.76, 0, 0.24, 0, 0.74, 0.24, -0.22, -0.40)
+visible = false
+
+[node name="AntidoteModel" parent="Head" instance=ExtResource("19_antidote_prop")]
+transform = Transform3D(0.88, 0, 0.22, 0, 0.90, 0, -0.22, 0, 0.88, 0.22, -0.22, -0.36)
+visible = false
+
+[node name="TutorialBookModel" parent="Head" instance=ExtResource("20_tutorial_book_prop")]
+transform = Transform3D(0.85, 0.34, 0.39, -0.44, 0.88, 0.18, -0.28, -0.32, 0.90, 0.21, -0.20, -0.35)
+visible = false
+
+[node name="RevivalModel" parent="Head" instance=ExtResource("21_revival_prop")]
+transform = Transform3D(0.76, 0, -0.24, 0, 0.78, 0, 0.24, 0, 0.76, 0.23, -0.22, -0.38)
+visible = false
+
+[node name="Flashlight" type="SpotLight3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.16, -0.46)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 7.2
+shadow_enabled = true
+spot_range = 42.0
+spot_attenuation = 0.72
+spot_angle = 40.0
+spot_angle_attenuation = 0.78
+
+[node name="InteractRay" type="RayCast3D" parent="Head"]
+target_position = Vector3(0, 0, -3.2)
+collision_mask = 3
+collide_with_areas = true
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_sync")

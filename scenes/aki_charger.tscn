@@ -1,0 +1,70 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/rack_dock_interactable.gd" id="1_dock"]
+
+[sub_resource type="StandardMaterial3D" id="BodyMat"]
+albedo_color = Color(0.12, 0.17, 0.20, 1)
+metallic = 0.55
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="ContactMat"]
+albedo_color = Color(0.82, 0.49, 0.14, 1)
+metallic = 0.52
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BodyMesh"]
+material = SubResource("BodyMat")
+size = Vector3(0.44, 0.15, 0.37)
+
+[sub_resource type="BoxMesh" id="StandMesh"]
+material = SubResource("BodyMat")
+size = Vector3(0.38, 0.105, 0.33)
+
+[sub_resource type="BoxMesh" id="ContactMesh"]
+material = SubResource("ContactMat")
+size = Vector3(0.04, 0.034, 0.30)
+
+[sub_resource type="BoxShape3D" id="DockShape"]
+size = Vector3(0.46, 0.14, 0.09)
+
+[node name="AkiCharger" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("BodyMesh")
+
+[node name="Stand" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.1275, 0)
+mesh = SubResource("StandMesh")
+
+[node name="LeftRail" type="MeshInstance3D" parent="."]
+position = Vector3(-0.18, 0.085, 0)
+mesh = SubResource("ContactMesh")
+
+[node name="RightRail" type="MeshInstance3D" parent="."]
+position = Vector3(0.18, 0.085, 0)
+mesh = SubResource("ContactMesh")
+
+[node name="Label" type="Label3D" parent="."]
+position = Vector3(0, 0.005, 0.187)
+pixel_size = 0.0018
+font_size = 28
+text = "AKI CHARGER"
+modulate = Color(0.38, 0.94, 0.96, 1)
+outline_size = 0
+
+[node name="AkiSlot" type="Marker3D" parent="." groups=["rack_aki_slots"]]
+position = Vector3(0, 0.191, 0)
+
+[node name="Dock" type="Area3D" parent="."]
+position = Vector3(0, 0.035, 0.18)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_dock")
+item_kind = "rover_aki"
+slot_group = &"rack_aki_slots"
+has_flag_property = &"has_rover_aki"
+place_prompt = "[E] Place Aki on Charger"
+full_prompt = "Aki Charger Occupied"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dock"]
+shape = SubResource("DockShape")

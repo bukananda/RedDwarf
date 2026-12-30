@@ -1,0 +1,337 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/prop_bts_tower.glb" id="1_tower"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_bts_shelter.glb" id="2_shelter"]
+
+[ext_resource type="Script" path="res://scripts/bts_wiring_panel.gd" id="3_wiring"]
+
+[sub_resource type="BoxShape3D" id="Box_Wiring"]
+size = Vector3(0.90, 1.28, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="Mat_WiringPlate"]
+albedo_color = Color(0.035, 0.061, 0.073, 1)
+metallic = 0.6
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="Mesh_WiringPlate"]
+material = SubResource("Mat_WiringPlate")
+size = Vector3(0.74, 0.15, 0.028)
+
+[sub_resource type="BoxMesh" id="Mesh_WiringLamp"]
+size = Vector3(0.055, 0.055, 0.012)
+
+[sub_resource type="BoxShape3D" id="Box_1"]
+size = Vector3(1.1, 0.46, 1.1)
+
+[sub_resource type="BoxShape3D" id="Box_2"]
+size = Vector3(0.22, 4.05974, 0.22)
+
+[sub_resource type="BoxShape3D" id="Box_3"]
+size = Vector3(0.11, 6.05832, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_4"]
+size = Vector3(0.12, 4.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_5"]
+size = Vector3(0.11, 5.76912, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_6"]
+size = Vector3(0.12, 4.3025, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_7"]
+size = Vector3(1.65, 24.3, 1.65)
+
+[sub_resource type="BoxShape3D" id="Box_8"]
+size = Vector3(1.05, 1.46, 0.54)
+
+[sub_resource type="BoxShape3D" id="Box_9"]
+size = Vector3(5.3, 0.24, 4.1)
+
+[sub_resource type="BoxShape3D" id="Box_10"]
+size = Vector3(2.2, 0.16, 0.53)
+
+[sub_resource type="BoxShape3D" id="Box_11"]
+size = Vector3(5, 2.9, 0.16)
+
+[sub_resource type="BoxShape3D" id="Box_12"]
+size = Vector3(0.16, 2.9, 3.76)
+
+[sub_resource type="BoxShape3D" id="Box_13"]
+size = Vector3(1.76, 2.9, 0.16)
+
+[sub_resource type="BoxShape3D" id="Box_14"]
+size = Vector3(1.48, 0.58, 0.16)
+
+[sub_resource type="BoxShape3D" id="Box_15"]
+size = Vector3(5.32, 0.33, 4.12)
+
+[sub_resource type="BoxShape3D" id="Box_16"]
+size = Vector3(1.12, 2.08, 0.82)
+
+[sub_resource type="BoxShape3D" id="Box_17"]
+size = Vector3(0.54, 1.25, 1.66)
+
+[sub_resource type="BoxShape3D" id="Box_18"]
+size = Vector3(0.94, 1.38, 0.27)
+
+[sub_resource type="BoxShape3D" id="Box_19"]
+size = Vector3(1.43, 2.35, 0.13)
+
+[node name="BTSRelaySite" type="Node3D" groups=["bts_sites", "radar_outposts"]]
+
+[node name="Tower" type="StaticBody3D" parent="."]
+position = Vector3(-3.6, 0, 0)
+
+[node name="TowerModel" parent="Tower" instance=ExtResource("1_tower")]
+
+[node name="Footing0" type="CollisionShape3D" parent="Tower"]
+position = Vector3(-2.35, 0.17, 2.35)
+shape = SubResource("Box_1")
+
+[node name="Leg0_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, -0.04901509, 0, 0.04895632, 0.9976004, -0.04895632, 0.002399598, 0.04889747, 0.9988009, -2.250625, 2.425, 2.250625)
+shape = SubResource("Box_2")
+
+[node name="BraceA0_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.6688621, -0.7433865, 0, 0.7429864, 0.6685021, -0.03280612, 0.02438763, 0.02194277, 0.9994617, -0.099375, 2.425, 2.250625)
+shape = SubResource("Box_3")
+
+[node name="BraceB0_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.6688621, 0.7433865, -0, -0.7429864, 0.6685021, -0.03280612, -0.02438763, 0.02194277, 0.9994617, 0.099375, 2.425, 2.250625)
+shape = SubResource("Box_3")
+
+[node name="Crossbar0_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, -0, 0, 1, 0, 0.4, 2.35)
+shape = SubResource("Box_4")
+
+[node name="Leg0_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, -0.04901509, 0, 0.04895632, 0.9976004, -0.04895632, 0.002399598, 0.04889747, 0.9988009, -2.051875, 6.475, 2.051875)
+shape = SubResource("Box_2")
+
+[node name="BraceA0_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.7024302, -0.7117526, 0, 0.7113301, 0.7020133, -0.03445065, 0.02452034, 0.02419918, 0.9994064, -0.099375, 6.475, 2.051875)
+shape = SubResource("Box_5")
+
+[node name="BraceB0_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.7024302, 0.7117526, -0, -0.7113301, 0.7020133, -0.03445065, -0.02452034, 0.02419918, 0.9994064, 0.099375, 6.475, 2.051875)
+shape = SubResource("Box_5")
+
+[node name="Crossbar0_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, -0, 0, 1, 0, 4.45, 2.15125)
+shape = SubResource("Box_6")
+
+[node name="Footing1" type="CollisionShape3D" parent="Tower"]
+position = Vector3(2.35, 0.17, 2.35)
+shape = SubResource("Box_1")
+
+[node name="Leg1_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, 0.04901509, -0, -0.04895632, 0.9976004, -0.04895632, -0.002399598, 0.04889747, 0.9988009, 2.250625, 2.425, 2.250625)
+shape = SubResource("Box_2")
+
+[node name="BraceA1_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, 0.04901509, -0, -0.03280612, 0.6685021, -0.7429864, -0.03641754, 0.7420933, 0.6693065, 2.250625, 2.425, 0.099375)
+shape = SubResource("Box_3")
+
+[node name="BraceB1_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, 0.04901509, -0, -0.03280612, 0.6685021, 0.7429864, 0.03641754, -0.7420933, 0.6693065, 2.250625, 2.425, -0.099375)
+shape = SubResource("Box_3")
+
+[node name="Crossbar1_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 2.35, 0.4, 0)
+shape = SubResource("Box_4")
+
+[node name="Leg1_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, 0.04901509, -0, -0.04895632, 0.9976004, -0.04895632, -0.002399598, 0.04889747, 0.9988009, 2.051875, 6.475, 2.051875)
+shape = SubResource("Box_2")
+
+[node name="BraceA1_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, 0.04901509, -0, -0.03445065, 0.7020133, -0.7113301, -0.03486591, 0.7104751, 0.7028581, 2.051875, 6.475, 0.099375)
+shape = SubResource("Box_5")
+
+[node name="BraceB1_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, 0.04901509, -0, -0.03445065, 0.7020133, 0.7113301, 0.03486591, -0.7104751, 0.7028581, 2.051875, 6.475, -0.099375)
+shape = SubResource("Box_5")
+
+[node name="Crossbar1_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 2.15125, 4.45, 0)
+shape = SubResource("Box_6")
+
+[node name="Footing2" type="CollisionShape3D" parent="Tower"]
+position = Vector3(2.35, 0.17, -2.35)
+shape = SubResource("Box_1")
+
+[node name="Leg2_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, 0.04901509, -0, -0.04895632, 0.9976004, 0.04895632, 0.002399598, -0.04889747, 0.9988009, 2.250625, 2.425, -2.250625)
+shape = SubResource("Box_2")
+
+[node name="BraceA2_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.6688621, 0.7433865, -0, -0.7429864, 0.6685021, 0.03280612, 0.02438763, -0.02194277, 0.9994617, 0.099375, 2.425, -2.250625)
+shape = SubResource("Box_3")
+
+[node name="BraceB2_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.6688621, -0.7433865, 0, 0.7429864, 0.6685021, 0.03280612, -0.02438763, -0.02194277, 0.9994617, -0.099375, 2.425, -2.250625)
+shape = SubResource("Box_3")
+
+[node name="Crossbar2_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0, 1, -0, -1, 0, 0, 0, 0, 1, 0, 0.4, -2.35)
+shape = SubResource("Box_4")
+
+[node name="Leg2_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, 0.04901509, -0, -0.04895632, 0.9976004, 0.04895632, 0.002399598, -0.04889747, 0.9988009, 2.051875, 6.475, -2.051875)
+shape = SubResource("Box_2")
+
+[node name="BraceA2_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.7024302, 0.7117526, -0, -0.7113301, 0.7020133, 0.03445065, 0.02452034, -0.02419918, 0.9994064, 0.099375, 6.475, -2.051875)
+shape = SubResource("Box_5")
+
+[node name="BraceB2_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.7024302, -0.7117526, 0, 0.7113301, 0.7020133, 0.03445065, -0.02452034, -0.02419918, 0.9994064, -0.099375, 6.475, -2.051875)
+shape = SubResource("Box_5")
+
+[node name="Crossbar2_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0, 1, -0, -1, 0, 0, 0, 0, 1, 0, 4.45, -2.15125)
+shape = SubResource("Box_6")
+
+[node name="Footing3" type="CollisionShape3D" parent="Tower"]
+position = Vector3(-2.35, 0.17, -2.35)
+shape = SubResource("Box_1")
+
+[node name="Leg3_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, -0.04901509, 0, 0.04895632, 0.9976004, 0.04895632, -0.002399598, -0.04889747, 0.9988009, -2.250625, 2.425, -2.250625)
+shape = SubResource("Box_2")
+
+[node name="BraceA3_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, -0.04901509, 0, 0.03280612, 0.6685021, 0.7429864, -0.03641754, -0.7420933, 0.6693065, -2.250625, 2.425, -0.099375)
+shape = SubResource("Box_3")
+
+[node name="BraceB3_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, -0.04901509, 0, 0.03280612, 0.6685021, -0.7429864, 0.03641754, 0.7420933, 0.6693065, -2.250625, 2.425, 0.099375)
+shape = SubResource("Box_3")
+
+[node name="Crossbar3_0" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, -2.35, 0.4, 0)
+shape = SubResource("Box_4")
+
+[node name="Leg3_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, -0.04901509, 0, 0.04895632, 0.9976004, 0.04895632, -0.002399598, -0.04889747, 0.9988009, -2.051875, 6.475, -2.051875)
+shape = SubResource("Box_2")
+
+[node name="BraceA3_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, -0.04901509, 0, 0.03445065, 0.7020133, 0.7113301, -0.03486591, -0.7104751, 0.7028581, -2.051875, 6.475, -0.099375)
+shape = SubResource("Box_5")
+
+[node name="BraceB3_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0.998798, -0.04901509, 0, 0.03445065, 0.7020133, -0.7113301, 0.03486591, 0.7104751, 0.7028581, -2.051875, 6.475, 0.099375)
+shape = SubResource("Box_5")
+
+[node name="Crossbar3_1" type="CollisionShape3D" parent="Tower"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, -2.15125, 4.45, 0)
+shape = SubResource("Box_6")
+
+[node name="UpperMast" type="CollisionShape3D" parent="Tower"]
+position = Vector3(0, 20.65, 0)
+shape = SubResource("Box_7")
+
+[node name="ControlCabinet" type="CollisionShape3D" parent="Tower"]
+position = Vector3(-1.3, 0.73, 0.85)
+shape = SubResource("Box_8")
+
+[node name="Gardu" type="StaticBody3D" parent="."]
+position = Vector3(3.4, 0, 0)
+
+[node name="ShelterModel" parent="Gardu" instance=ExtResource("2_shelter")]
+
+[node name="Foundation" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("Box_9")
+
+[node name="EntryStep" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(0, 0.06, 2.14)
+shape = SubResource("Box_10")
+
+[node name="BackWall" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(0, 1.61, -1.88)
+shape = SubResource("Box_11")
+
+[node name="LeftWall" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(-2.42, 1.61, 0)
+shape = SubResource("Box_12")
+
+[node name="RightWall" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(2.42, 1.61, 0)
+shape = SubResource("Box_12")
+
+[node name="FrontLeft" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(-1.62, 1.61, 1.88)
+shape = SubResource("Box_13")
+
+[node name="FrontRight" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(1.62, 1.61, 1.88)
+shape = SubResource("Box_13")
+
+[node name="DoorHeader" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(0, 2.77, 1.88)
+shape = SubResource("Box_14")
+
+[node name="Roof" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(0, 3.2, 0)
+shape = SubResource("Box_15")
+
+[node name="EquipmentLeft" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(-1.62, 1.23, -1.28)
+shape = SubResource("Box_16")
+
+[node name="EquipmentCenter" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(0, 1.23, -1.28)
+shape = SubResource("Box_16")
+
+[node name="EquipmentRight" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(1.62, 1.23, -1.28)
+shape = SubResource("Box_16")
+
+[node name="OutdoorHVAC" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(2.72, 0.97, -0.68)
+shape = SubResource("Box_17")
+
+[node name="OutdoorCabinet" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(1.68, 1.43, 2.03)
+shape = SubResource("Box_18")
+
+[node name="SlidingDoor" type="CollisionShape3D" parent="Gardu"]
+position = Vector3(-1.57, 1.34, 2.07)
+shape = SubResource("Box_19")
+
+[node name="InteriorLight" type="OmniLight3D" parent="Gardu"]
+position = Vector3(0, 2.82, -0.3)
+light_color = Color(1, 0.65, 0.29, 1)
+light_energy = 0.8
+omni_range = 4.0
+shadow_enabled = false
+
+
+[node name="WiringPanel" type="Area3D" parent="Gardu" groups=["bts_wiring_panels"]]
+position = Vector3(1.68, 1.43, 2.22)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("3_wiring")
+
+[node name="InteractShape" type="CollisionShape3D" parent="Gardu/WiringPanel"]
+position = Vector3(0, 0, 0.04)
+shape = SubResource("Box_Wiring")
+
+[node name="StatusPlate" type="MeshInstance3D" parent="Gardu/WiringPanel"]
+position = Vector3(0, 0.51, 0.012)
+mesh = SubResource("Mesh_WiringPlate")
+
+[node name="StatusLamp" type="MeshInstance3D" parent="Gardu/WiringPanel"]
+position = Vector3(0.295, 0.51, 0.026)
+mesh = SubResource("Mesh_WiringLamp")
+
+[node name="StatusLabel" type="Label3D" parent="Gardu/WiringPanel"]
+position = Vector3(-0.045, 0.51, 0.028)
+pixel_size = 0.0025
+font_size = 28
+outline_size = 0
+text = "WIRING FAULT"

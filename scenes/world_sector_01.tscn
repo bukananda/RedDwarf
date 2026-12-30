@@ -1,0 +1,606 @@
+[gd_scene format=3 uid="uid://d1nwwn744uqcq"]
+
+[ext_resource type="Script" uid="uid://b2jgs0q02nev4" path="res://scripts/world_sector_01.gd" id="1_world"]
+[ext_resource type="PackedScene" uid="uid://dms2c4invu7l6" path="res://assets/models/flora_kipas_hitam_01.glb" id="2_kipas1"]
+[ext_resource type="PackedScene" uid="uid://l6yp4dkoflse" path="res://assets/models/flora_kipas_hitam_02.glb" id="3_kipas2"]
+[ext_resource type="PackedScene" uid="uid://d0ohlkfv6ktvr" path="res://assets/models/flora_kipas_hitam_03.glb" id="4_kipas3"]
+[ext_resource type="PackedScene" uid="uid://bc421qd2xfotf" path="res://assets/models/flora_fluoresen_01.glb" id="5_fluor1"]
+[ext_resource type="PackedScene" uid="uid://k6tmfu0bl3tq" path="res://assets/models/flora_fluoresen_02.glb" id="6_fluor2"]
+[ext_resource type="PackedScene" path="res://scenes/flora_spora_getar_01.tscn" id="7_spora1"]
+[ext_resource type="PackedScene" path="res://scenes/flora_spora_getar_02.tscn" id="8_spora2"]
+[ext_resource type="Texture2D" uid="uid://wpxjvypbdq0w" path="res://assets/textures/alien_soil_albedo.png" id="9_soil_alb"]
+[ext_resource type="Texture2D" uid="uid://bvq5da7auxw7j" path="res://assets/textures/alien_soil_normal.png" id="10_soil_nrm"]
+[ext_resource type="Texture2D" uid="uid://c1oi6frmrye5b" path="res://assets/textures/alien_soil_rough.png" id="11_soil_rgh"]
+[ext_resource type="PackedScene" uid="uid://cppvpfuk0sml0" path="res://assets/models/flora_semak_tanduk_01.glb" id="12_semak1"]
+[ext_resource type="PackedScene" uid="uid://dvgi4a4cu10ix" path="res://assets/models/flora_semak_tanduk_02.glb" id="13_semak2"]
+[ext_resource type="PackedScene" uid="uid://crpjcdybkhdja" path="res://assets/models/flora_jamur_payung_01.glb" id="14_jamur1"]
+[ext_resource type="PackedScene" uid="uid://ne4aye6vg1ro" path="res://assets/models/flora_jamur_payung_02.glb" id="15_jamur2"]
+[ext_resource type="PackedScene" uid="uid://cbaklcul5fmwa" path="res://assets/models/flora_spiral_menara_01.glb" id="16_spiral1"]
+[ext_resource type="PackedScene" uid="uid://b8r27tb3q727f" path="res://assets/models/flora_spiral_menara_02.glb" id="17_spiral2"]
+[ext_resource type="PackedScene" uid="uid://7ie31t5jry6w" path="res://assets/models/prop_black_box.glb" id="18_blackbox"]
+[ext_resource type="PackedScene" uid="uid://bli6l3io2ebky" path="res://assets/models/prop_dropship_sar.glb" id="19_dropship"]
+[ext_resource type="PackedScene" uid="uid://dnmi2e12rc4o1" path="res://assets/models/prop_dropship_door_panel.glb" id="20_doorpanel"]
+[ext_resource type="PackedScene" uid="uid://ba1u71aby4yhy" path="res://assets/models/prop_door_switch.glb" id="21_doorswitch"]
+[ext_resource type="Script" uid="uid://bvvvg4i3onvbi" path="res://scripts/dropship_door_system.gd" id="22_doorsys"]
+[ext_resource type="Script" uid="uid://deulsj8ofv56s" path="res://scripts/door_switch_interactable.gd" id="23_switch_script"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_research_outpost.glb" id="24_outpost"]
+[ext_resource type="PackedScene" path="res://assets/models/env_rock_01.glb" id="25_rock1"]
+[ext_resource type="PackedScene" path="res://assets/models/env_rock_02.glb" id="26_rock2"]
+[ext_resource type="PackedScene" path="res://assets/models/env_rock_03.glb" id="27_rock3"]
+[ext_resource type="PackedScene" path="res://assets/models/env_cliff_ridge_01.glb" id="28_cliff1"]
+[ext_resource type="PackedScene" path="res://assets/models/env_cliff_ridge_02.glb" id="29_cliff2"]
+[ext_resource type="PackedScene" path="res://assets/models/char_survivor_scientist.glb" id="30_survivor"]
+[ext_resource type="PackedScene" path="res://assets/models/creature_drift_stalker.glb" id="31_stalker"]
+[ext_resource type="Script" path="res://scripts/drift_stalker_visual.gd" id="32_stalker_vis"]
+[ext_resource type="PackedScene" path="res://assets/models/env_terrain_sector_01.glb" id="33_terrain"]
+[ext_resource type="PackedScene" path="res://assets/models/flora_giant_tree_01.glb" id="34_giant_tree"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_equipment_rack.glb" id="35_rack"]
+[ext_resource type="Script" path="res://scripts/rack_dock_interactable.gd" id="36_rack_dock"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_medkit.glb" id="37_medkit"]
+[ext_resource type="Script" path="res://scripts/cabin_safe_zone.gd" id="38_cabin_zone"]
+[ext_resource type="PackedScene" path="res://assets/models/char_survivor_lying.glb" id="39_survivor_lying"]
+[ext_resource type="Script" path="res://scripts/survivor_lootable.gd" id="40_survivor_loot"]
+[ext_resource type="PackedScene" path="res://scenes/aki_charger.tscn" id="41_aki_charger"]
+[ext_resource type="Script" path="res://scripts/black_box_bay.gd" id="42_black_box_bay"]
+[ext_resource type="Script" path="res://scripts/departure_console_interactable.gd" id="43_departure_console"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_reddwarf"]
+sky_top_color = Color(0.16, 0.08, 0.14, 1)
+sky_horizon_color = Color(0.68, 0.28, 0.18, 1)
+sky_curve = 0.25
+ground_bottom_color = Color(0.05, 0.02, 0.03, 1)
+ground_horizon_color = Color(0.38, 0.15, 0.12, 1)
+
+[sub_resource type="Sky" id="Sky_reddwarf"]
+sky_material = SubResource("ProceduralSkyMaterial_reddwarf")
+
+[sub_resource type="Environment" id="Environment_reddwarf"]
+background_mode = 2
+sky = SubResource("Sky_reddwarf")
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.28, 0.24, 1)
+ambient_light_energy = 0.95
+glow_enabled = true
+glow_intensity = 0.7
+fog_enabled = true
+fog_light_color = Color(0.45, 0.19, 0.15, 1)
+fog_density = 0.006
+fog_sky_affect = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.92, 0.85, 0.88, 1)
+albedo_texture = ExtResource("9_soil_alb")
+roughness_texture = ExtResource("11_soil_rgh")
+normal_enabled = true
+normal_texture = ExtResource("10_soil_nrm")
+uv1_scale = Vector3(1, 1, 1)
+texture_filter = 2
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_door"]
+properties/0/path = NodePath(".:is_door_open")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_world"]
+properties/0/path = NodePath(".:mission_progress")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:world_seed")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:weather_transition_state")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:weather_locked")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:debug_time_freeze")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:cycle_active")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath(".:is_dropship_descending")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath(".:descent_progress")
+properties/7/spawn = true
+properties/7/replication_mode = 1
+properties/8/path = NodePath(".:descent_paused")
+properties/8/spawn = true
+properties/8/replication_mode = 2
+properties/9/path = NodePath(".:flat_world")
+properties/9/spawn = true
+properties/9/replication_mode = 2
+properties/10/path = NodePath(".:is_dropship_ascending")
+properties/10/spawn = true
+properties/10/replication_mode = 2
+properties/11/path = NodePath(".:ascent_progress")
+properties/11/spawn = true
+properties/11/replication_mode = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rack_dock"]
+size = Vector3(0.76, 0.14, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_radar_dock"]
+size = Vector3(0.34, 0.18, 0.20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2_dock"]
+size = Vector3(0.56, 0.34, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_water_dock"]
+size = Vector3(0.32, 0.28, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_medkit_dock"]
+size = Vector3(0.42, 0.22, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cabin_zone"]
+size = Vector3(4.9, 3.4, 11.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bb_bay"]
+size = Vector3(1.68, 0.72, 0.84)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_departure_console"]
+size = Vector3(1.95, 1.70, 1.52)
+
+[node name="WorldSector01" type="Node3D" groups=["world_sector"] unique_id=2042188076]
+script = ExtResource("1_world")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1215621598]
+environment = SubResource("Environment_reddwarf")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1051715275]
+transform = Transform3D(-0.941391, 0.123532, -0.313882, 0, 0.930654, 0.365902, 0.337317, 0.344457, -0.876109, -68, 82, -190)
+light_color = Color(1, 0.56, 0.36, 1)
+light_energy = 1.35
+shadow_enabled = true
+directional_shadow_max_distance = 180.0
+
+[node name="Ground" parent="." unique_id=1274603338 instance=ExtResource("33_terrain")]
+
+[node name="TerrainSector01" parent="Ground" index="0"]
+material_override = SubResource("StandardMaterial3D_ground")
+
+[node name="DropshipSAR" parent="." unique_id=1264474487 groups=["radar_home"] instance=ExtResource("19_dropship")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 17)
+
+[node name="CabinLight" type="OmniLight3D" parent="DropshipSAR" unique_id=1378983951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0.5)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 2.8
+omni_range = 16.0
+
+[node name="BeaconLight" type="OmniLight3D" parent="DropshipSAR" unique_id=971591673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.1, -3.1)
+light_color = Color(1, 0.55, 0.15, 1)
+light_energy = 3.0
+omni_range = 24.0
+
+[node name="DropshipDoorSystem" type="Node3D" parent="DropshipSAR" unique_id=99392053]
+script = ExtResource("22_doorsys")
+
+[node name="DoorLeft" parent="DropshipSAR/DropshipDoorSystem" unique_id=299195353 instance=ExtResource("20_doorpanel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.08, 0.725, 7.08)
+
+[node name="DoorRight" parent="DropshipSAR/DropshipDoorSystem" unique_id=1477036107 instance=ExtResource("20_doorpanel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08, 0.725, 7.08)
+
+[node name="DoorSwitch" parent="DropshipSAR/DropshipDoorSystem" unique_id=1685930614 instance=ExtResource("21_doorswitch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 2.08, 5.99)
+script = ExtResource("23_switch_script")
+
+[node name="SwitchLedLight" type="OmniLight3D" parent="DropshipSAR/DropshipDoorSystem/DoorSwitch" unique_id=1984563747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.22)
+light_color = Color(0.15, 0.95, 0.45, 1)
+omni_range = 1.6
+
+[node name="DoorSynchronizer" type="MultiplayerSynchronizer" parent="DropshipSAR/DropshipDoorSystem" unique_id=1852206627]
+replication_config = SubResource("SceneReplicationConfig_door")
+
+[node name="EquipmentRack" parent="DropshipSAR" instance=ExtResource("35_rack")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.18, 0.742, 4.42)
+
+[node name="AkiCharger" parent="DropshipSAR" instance=ExtResource("41_aki_charger")]
+position = Vector3(1.38, 0.922, 5.1)
+rotation = Vector3(0, -1.570796, 0)
+
+[node name="RackShelfLight" type="OmniLight3D" parent="DropshipSAR/EquipmentRack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.14)
+light_color = Color(0.65, 0.94, 1, 1)
+light_energy = 1.1
+omni_range = 3.2
+
+[node name="FlashlightSlot1" type="Marker3D" parent="DropshipSAR/EquipmentRack" groups=["rack_flashlight_slots"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.28, 1.022, 0.02)
+
+[node name="FlashlightSlot2" type="Marker3D" parent="DropshipSAR/EquipmentRack" groups=["rack_flashlight_slots"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.14, 1.022, 0.02)
+
+[node name="RackDock" type="Area3D" parent="DropshipSAR/EquipmentRack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 1.03, -0.01)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("36_rack_dock")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropshipSAR/EquipmentRack/RackDock"]
+shape = SubResource("BoxShape3D_rack_dock")
+
+[node name="MedkitSlot1" type="Marker3D" parent="DropshipSAR/EquipmentRack" groups=["medkit_slots", "rack_medkit_slots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.96, 0.02)
+
+[node name="O2Slot1" type="Marker3D" parent="DropshipSAR/EquipmentRack" groups=["oxygen_canister_slots", "rack_oxygen_slots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.755, 0.02)
+
+[node name="O2Slot2" type="Marker3D" parent="DropshipSAR/EquipmentRack" groups=["oxygen_canister_slots", "rack_oxygen_slots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 1.755, 0.02)
+
+[node name="RadarSlot1" type="Marker3D" parent="DropshipSAR/EquipmentRack" groups=["rack_radar_slots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 1.072, 0.02)
+
+[node name="BackpackSlot1" type="Marker3D" parent="DropshipSAR/EquipmentRack" groups=["backpack_slots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.43, 0.02)
+
+[node name="BackpackSlot2" type="Marker3D" parent="DropshipSAR" groups=["backpack_slots"]]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.05, 0.96, 4.3)
+
+[node name="RoverCaseSlot1" type="Marker3D" parent="DropshipSAR" groups=["rover_case_slots"]]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, -1.88, 1.65, 2.35)
+
+[node name="RoverCaseSlot2" type="Marker3D" parent="DropshipSAR" groups=["rover_case_slots"]]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, -1.88, 1.65, 1.55)
+
+[node name="BatterySlot1" type="Marker3D" parent="DropshipSAR/EquipmentRack" groups=["battery_slots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 1.64, 0.02)
+
+[node name="BatterySlot2" type="Marker3D" parent="DropshipSAR/EquipmentRack" groups=["battery_slots"]]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, -0.14, 1.64, 0.02)
+
+[node name="WaterBottleSlot1" type="Marker3D" parent="DropshipSAR/EquipmentRack" groups=["water_bottle_slots", "rack_water_slots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 1.685, 0.02)
+
+[node name="RadarDock" type="Area3D" parent="DropshipSAR/EquipmentRack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 1.05, -0.01)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("36_rack_dock")
+item_kind = "radar"
+slot_group = &"rack_radar_slots"
+has_flag_property = &"has_radar"
+place_prompt = "[E] Place Radar on Rack"
+full_prompt = "Radar Rack Full"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropshipSAR/EquipmentRack/RadarDock"]
+shape = SubResource("BoxShape3D_radar_dock")
+
+[node name="O2Dock" type="Area3D" parent="DropshipSAR/EquipmentRack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 1.71, -0.02)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("36_rack_dock")
+item_kind = "oxygen"
+slot_group = &"rack_oxygen_slots"
+has_flag_property = &"has_oxygen_canister"
+place_prompt = "[E] Place O2 Canister on Rack"
+full_prompt = "O2 Rack Full (2/2)"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropshipSAR/EquipmentRack/O2Dock"]
+shape = SubResource("BoxShape3D_o2_dock")
+
+[node name="WaterDock" type="Area3D" parent="DropshipSAR/EquipmentRack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 1.68, -0.01)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("36_rack_dock")
+item_kind = "water_bottle"
+slot_group = &"rack_water_slots"
+has_flag_property = &"has_water_bottle"
+place_prompt = "[E] Place Water Bottle on Rack"
+full_prompt = "Water Bottle Rack Full"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropshipSAR/EquipmentRack/WaterDock"]
+shape = SubResource("BoxShape3D_water_dock")
+
+[node name="MedkitDock" type="Area3D" parent="DropshipSAR/EquipmentRack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.03, -0.01)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("36_rack_dock")
+item_kind = "medkit"
+slot_group = &"rack_medkit_slots"
+has_flag_property = &"has_medkit"
+place_prompt = "[E] Place Medkit on Rack"
+full_prompt = "Medkit Rack Full"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropshipSAR/EquipmentRack/MedkitDock"]
+shape = SubResource("BoxShape3D_medkit_dock")
+
+[node name="CabinSafeZone" type="Area3D" parent="DropshipSAR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("38_cabin_zone")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropshipSAR/CabinSafeZone"]
+shape = SubResource("BoxShape3D_cabin_zone")
+
+[node name="BlackBoxBay" type="Area3D" parent="DropshipSAR" groups=["black_box_bays"]]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.92, 1.49, 1.65)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("42_black_box_bay")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropshipSAR/BlackBoxBay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_bb_bay")
+
+[node name="DepartureConsole" type="Area3D" parent="DropshipSAR" groups=["departure_consoles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.59, -5.37)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("43_departure_console")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropshipSAR/DepartureConsole"]
+shape = SubResource("BoxShape3D_departure_console")
+
+[node name="AlienFloraSamples" type="Node3D" parent="." unique_id=623680456]
+
+[node name="Kipas1" parent="AlienFloraSamples" unique_id=1748412787 instance=ExtResource("2_kipas1")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -7.5, -0.4662, -11.5)
+
+[node name="Kipas2" parent="AlienFloraSamples" unique_id=2008507097 instance=ExtResource("3_kipas2")]
+transform = Transform3D(1.13224, 0, 0.412101, 0, 1.2, 0, -0.412101, 0, 1.13224, 8.5, -0.0177, -16)
+
+[node name="Kipas3" parent="AlienFloraSamples" unique_id=400953750 instance=ExtResource("4_kipas3")]
+transform = Transform3D(0.885428, 0, 0.16404334, 0, 0.8999999, 0, -0.16404334, 0, 0.885428, -14, -0.7667, -24)
+
+[node name="Kipas4" parent="AlienFloraSamples" unique_id=413161001 instance=ExtResource("2_kipas1")]
+transform = Transform3D(1.06378, 0, 0.285051, 0, 1.1, 0, -0.285051, 0, 1.06378, 3.5, -0.2917, -29)
+
+[node name="Kipas5" parent="AlienFloraSamples" unique_id=443579561 instance=ExtResource("3_kipas2")]
+transform = Transform3D(0.935568, 0, 0.340519, 0, 0.99, 0, -0.340519, 0, 0.935568, -22, -0.4396, -15)
+
+[node name="Kipas6" parent="AlienFloraSamples" unique_id=531268768 instance=ExtResource("4_kipas3")]
+transform = Transform3D(1.22719, 0, 0.225596, 0, 1.25, 0, -0.225596, 0, 1.22719, 18, -0.2981, -26)
+
+[node name="Fluoresen1" parent="AlienFloraSamples" unique_id=1057797518 instance=ExtResource("5_fluor1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -0.3454, -10.5)
+
+[node name="BioLight1" type="OmniLight3D" parent="AlienFloraSamples/Fluoresen1" unique_id=964461984 groups=["bio_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+light_color = Color(0.1, 0.88, 0.8, 1)
+light_energy = 0.45
+omni_range = 7.5
+
+[node name="Fluoresen2" parent="AlienFloraSamples" unique_id=376063208 instance=ExtResource("6_fluor2")]
+transform = Transform3D(0.9, 0, 0.435, 0, 1, 0, -0.435, 0, 0.9, 7.2, -0.0925, -14.8)
+
+[node name="BioLight2" type="OmniLight3D" parent="AlienFloraSamples/Fluoresen2" unique_id=1048730791 groups=["bio_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+light_color = Color(0.1, 0.88, 0.8, 1)
+light_energy = 0.45
+omni_range = 7.5
+
+[node name="Fluoresen3" parent="AlienFloraSamples" unique_id=179823965 instance=ExtResource("5_fluor1")]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, -12.5, -0.9075, -22.5)
+
+[node name="BioLight3" type="OmniLight3D" parent="AlienFloraSamples/Fluoresen3" unique_id=1700807905 groups=["bio_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+light_color = Color(0.1, 0.88, 0.8, 1)
+light_energy = 0.45
+omni_range = 7.5
+
+[node name="Fluoresen4" parent="AlienFloraSamples" unique_id=120219331 instance=ExtResource("6_fluor2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.035, -27.5)
+
+[node name="BioLight4" type="OmniLight3D" parent="AlienFloraSamples/Fluoresen4" unique_id=1360198765 groups=["bio_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+light_color = Color(0.1, 0.88, 0.8, 1)
+light_energy = 0.45
+omni_range = 7.5
+
+[node name="SporaGetar1" parent="AlienFloraSamples" unique_id=990649531 instance=ExtResource("7_spora1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.5459, -14)
+
+[node name="SporeLight1" type="OmniLight3D" parent="AlienFloraSamples/SporaGetar1" unique_id=255016840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+light_color = Color(1, 0.5, 0.12, 1)
+light_energy = 0.75
+omni_range = 4.5
+
+[node name="SporaGetar2" parent="AlienFloraSamples" unique_id=187089863 instance=ExtResource("8_spora2")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 11.5, 0.1463, -21)
+
+[node name="SporeLight2" type="OmniLight3D" parent="AlienFloraSamples/SporaGetar2" unique_id=1801006980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+light_color = Color(1, 0.5, 0.12, 1)
+light_energy = 0.75
+omni_range = 4.5
+
+[node name="SporaGetar3" parent="AlienFloraSamples" unique_id=35608146 instance=ExtResource("7_spora1")]
+transform = Transform3D(0.95, 0, -0.312, 0, 1, 0, 0.312, 0, 0.95, -9, -0.8301, -30)
+
+[node name="SporeLight3" type="OmniLight3D" parent="AlienFloraSamples/SporaGetar3" unique_id=198194906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+light_color = Color(1, 0.5, 0.12, 1)
+light_energy = 0.75
+omni_range = 4.5
+
+[node name="Semak1" parent="AlienFloraSamples" unique_id=864639762 instance=ExtResource("12_semak1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -0.4283, -7.5)
+
+[node name="Semak2" parent="AlienFloraSamples" unique_id=559837672 instance=ExtResource("13_semak2")]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, 4.8, 0.14, -9.2)
+
+[node name="Semak3" parent="AlienFloraSamples" unique_id=310139334 instance=ExtResource("12_semak1")]
+transform = Transform3D(0.866, 0, -0.5, 0, 1.15, 0, 0.5, 0, 0.866, -11.2, -0.4266, -17.5)
+
+[node name="Semak4" parent="AlienFloraSamples" unique_id=1738076016 instance=ExtResource("13_semak2")]
+transform = Transform3D(-0.5, 0, 0.866, 0, 1.05, 0, -0.866, 0, -0.5, 13.5, -0.1008, -13.5)
+
+[node name="Jamur1" parent="AlienFloraSamples" unique_id=90668329 instance=ExtResource("14_jamur1")]
+transform = Transform3D(0.95, 0, 0.312, 0, 1, 0, -0.312, 0, 0.95, -5.8, -0.8499, -18.5)
+
+[node name="Jamur2" parent="AlienFloraSamples" unique_id=758093350 instance=ExtResource("15_jamur2")]
+transform = Transform3D(0.8, 0, -0.6, 0, 1.15, 0, 0.6, 0, 0.8, 5.5, -0.1665, -21.5)
+
+[node name="Jamur3" parent="AlienFloraSamples" unique_id=1320407190 instance=ExtResource("14_jamur1")]
+transform = Transform3D(1, 0, 0, 0, 0.95, 0, 0, 0, 1, -18, -0.4034, -19)
+
+[node name="Spiral1" parent="AlienFloraSamples" unique_id=2126057999 instance=ExtResource("16_spiral1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, -0.3577, -19.5)
+
+[node name="Spiral2" parent="AlienFloraSamples" unique_id=1496580622 instance=ExtResource("17_spiral2")]
+transform = Transform3D(0.707, 0, -0.707, 0, 1.1, 0, 0.707, 0, 0.707, -12, -0.7516, -10.5)
+
+[node name="Spiral3" parent="AlienFloraSamples" unique_id=1777420143 instance=ExtResource("16_spiral1")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1.2, 0, -0.866, 0, 0.5, 14.5, -0.2415, -28)
+
+[node name="GiantTree1" parent="AlienFloraSamples" instance=ExtResource("34_giant_tree")]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -2.0, -0.95, -37.0)
+
+[node name="GiantPodLight1" type="OmniLight3D" parent="AlienFloraSamples/GiantTree1" groups=["bio_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2, 0)
+light_color = Color(0.14, 0.92, 0.78, 1)
+light_energy = 0.7
+omni_range = 12.0
+
+[node name="GiantTree2" parent="AlienFloraSamples" instance=ExtResource("34_giant_tree")]
+transform = Transform3D(0.68, 0, -0.51, 0, 0.85, 0, 0.51, 0, 0.68, 19.5, 0.22, -17.5)
+
+[node name="GiantPodLight2" type="OmniLight3D" parent="AlienFloraSamples/GiantTree2" groups=["bio_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2, 0)
+light_color = Color(0.14, 0.92, 0.78, 1)
+light_energy = 0.6
+omni_range = 11.0
+
+[node name="ResearchOutpost" parent="." groups=["radar_outposts"] instance=ExtResource("24_outpost")]
+transform = Transform3D(0.927184, 0, 0.374607, 0, 1, 0, -0.374607, 0, 0.927184, -20, 0.75, -34)
+
+[node name="LabEmergencyLight" type="OmniLight3D" parent="ResearchOutpost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, -0.6)
+light_color = Color(1, 0.22, 0.14, 1)
+light_energy = 1.6
+omni_range = 8.5
+
+[node name="LabDoorBeacon" type="OmniLight3D" parent="ResearchOutpost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 3.6)
+light_color = Color(1, 0.18, 0.12, 1)
+light_energy = 1.7
+omni_range = 10.5
+
+[node name="BlackBoxSlotOutpost" type="Marker3D" parent="ResearchOutpost" groups=["black_box_slots"]]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, -1.32, 1.06, -2.45)
+
+[node name="MedkitSlotOutpost" type="Marker3D" parent="ResearchOutpost" groups=["medkit_slots"]]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -1.42, 0.2, -0.2)
+
+[node name="O2SlotOutpost" type="Marker3D" parent="ResearchOutpost" groups=["oxygen_canister_slots"]]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, -2.02, 1.265, -2.22)
+
+[node name="BatterySlotOutpost" type="Marker3D" parent="ResearchOutpost" groups=["battery_slots"]]
+transform = Transform3D(0.88, 0, 0.47, 0, 1, 0, -0.47, 0, 0.88, -0.72, 1.15, -2.52)
+
+[node name="WaterBottleSlotOutpost" type="Marker3D" parent="ResearchOutpost" groups=["water_bottle_slots"]]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, -1.68, 1.19, -2.33)
+
+[node name="BackpackSlotOutpost" type="Marker3D" parent="ResearchOutpost" groups=["outpost_backpack_slots"]]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, 1.55, 0.45, -1.65)
+
+[node name="SurvivorOutpost" parent="ResearchOutpost" groups=["radar_astronauts"] instance=ExtResource("30_survivor")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.9, 0.2, -0.35)
+script = ExtResource("40_survivor_loot")
+loot_seed_salt = 1
+
+[node name="SosLightOutpost" type="OmniLight3D" parent="ResearchOutpost/SurvivorOutpost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.35)
+light_color = Color(1, 0.28, 0.1, 1)
+light_energy = 0.75
+omni_range = 3.5
+
+[node name="CoverRocks" type="Node3D" parent="."]
+
+[node name="Rock1" parent="CoverRocks" instance=ExtResource("25_rock1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, -0.5203, -5.5)
+
+[node name="Rock2" parent="CoverRocks" instance=ExtResource("26_rock2")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 6.5, 0.0084, -8)
+
+[node name="Rock3" parent="CoverRocks" instance=ExtResource("27_rock3")]
+transform = Transform3D(0.707, 0, -0.707, 0, 1, 0, 0.707, 0, 0.707, 1.5, 0.1256, -13.5)
+
+[node name="Rock4" parent="CoverRocks" instance=ExtResource("25_rock1")]
+transform = Transform3D(-0.5, 0, 0.866, 0, 1.15, 0, -0.866, 0, -0.5, -13.5, -0.4835, -15)
+
+[node name="Rock5" parent="CoverRocks" instance=ExtResource("26_rock2")]
+transform = Transform3D(0.95, 0, -0.312, 0, 1.1, 0, 0.312, 0, 0.95, -11, -0.9658, -27)
+
+[node name="Rock6" parent="CoverRocks" instance=ExtResource("27_rock3")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1.2, 0, -0.866, 0, 0.5, 11.5, -0.2987, -33)
+
+[node name="Rock7" parent="CoverRocks" instance=ExtResource("25_rock1")]
+transform = Transform3D(0.8, 0, 0.6, 0, 1.1, 0, -0.6, 0, 0.8, -26, -0.4043, -24)
+
+[node name="ValleyCliffs" type="Node3D" parent="."]
+
+[node name="CliffLeft1" parent="ValleyCliffs" instance=ExtResource("28_cliff1")]
+transform = Transform3D(0.2588, 0, 0.9659, 0, 1, 0, -0.9659, 0, 0.2588, -36, 0.4595, -14)
+
+[node name="CliffLeft2" parent="ValleyCliffs" instance=ExtResource("29_cliff2")]
+transform = Transform3D(0.4226, 0, 0.9063, 0, 1, 0, -0.9063, 0, 0.4226, -42, 1.0211, -42)
+
+[node name="CliffRight1" parent="ValleyCliffs" instance=ExtResource("28_cliff1")]
+transform = Transform3D(-0.2588, 0, -0.9659, 0, 1, 0, 0.9659, 0, -0.2588, 34, 0.6804, -16)
+
+[node name="CliffRight2" parent="ValleyCliffs" instance=ExtResource("29_cliff2")]
+transform = Transform3D(-0.4226, 0, -0.9063, 0, 1, 0, 0.9063, 0, -0.4226, 40, 0.1039, -44)
+
+[node name="CliffBack1" parent="ValleyCliffs" instance=ExtResource("29_cliff2")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1.1, 0, -0.1736, 0, 0.9848, -16, 1.3819, -64)
+
+[node name="CliffBack2" parent="ValleyCliffs" instance=ExtResource("28_cliff1")]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1.15, 0, 0.2588, 0, 0.9659, 14, 0.8347, -62)
+
+[node name="Survivors" type="Node3D" parent="."]
+
+[node name="Survivor2" parent="Survivors" groups=["radar_astronauts"] instance=ExtResource("30_survivor")]
+transform = Transform3D(0.95, 0, 0.312, 0, 1, 0, -0.312, 0, 0.95, -9.6, -0.8958, -24.1)
+script = ExtResource("40_survivor_loot")
+loot_seed_salt = 2
+
+[node name="SosLight2" type="OmniLight3D" parent="Survivors/Survivor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.35)
+light_color = Color(1, 0.28, 0.1, 1)
+light_energy = 0.85
+omni_range = 4.5
+
+[node name="SurvivorLeanRock" parent="Survivors" instance=ExtResource("25_rock1")]
+transform = Transform3D(1.22, 0, 0, 0, 1.28, 0, 0, 0, 1.22, -9.2, -1.18, -22.9)
+
+[node name="SurvivorLying1" parent="Survivors" groups=["radar_astronauts"] instance=ExtResource("39_survivor_lying")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, -0.4, -22)
+script = ExtResource("40_survivor_loot")
+loot_seed_salt = 3
+
+[node name="SosLightLying1" type="OmniLight3D" parent="Survivors/SurvivorLying1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+light_color = Color(1, 0.28, 0.1, 1)
+light_energy = 0.7
+omni_range = 4.0
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=1849344954]
+
+[node name="Spawn1" type="Marker3D" parent="SpawnPoints" unique_id=842454556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.82, 14.5)
+
+[node name="Spawn2" type="Marker3D" parent="SpawnPoints" unique_id=559342406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.82, 14.5)
+
+[node name="Spawn3" type="Marker3D" parent="SpawnPoints" unique_id=972944990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.82, 18)
+
+[node name="Spawn4" type="Marker3D" parent="SpawnPoints" unique_id=1395718865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.82, 18)
+
+[node name="WorldSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1274474634]
+replication_config = SubResource("SceneReplicationConfig_world")

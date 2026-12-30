@@ -1,0 +1,302 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/space_credits_world.gd" id="1_script"]
+[ext_resource type="Shader" path="res://assets/shaders/exoplanet_surface.gdshader" id="2_planet_shader"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_dropship_sar.glb" id="3_dropship"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_dropship_door_panel.glb" id="4_doorpanel"]
+[ext_resource type="Shader" path="res://assets/shaders/red_dwarf_glow.gdshader" id="5_star_glow"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_space"]
+sky_top_color = Color(0.005, 0.007, 0.015, 1)
+sky_horizon_color = Color(0.005, 0.007, 0.015, 1)
+ground_bottom_color = Color(0.005, 0.007, 0.015, 1)
+ground_horizon_color = Color(0.005, 0.007, 0.015, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="Sky_space"]
+sky_material = SubResource("ProceduralSkyMaterial_space")
+
+[sub_resource type="Environment" id="Environment_space"]
+background_mode = 2
+sky = SubResource("Sky_space")
+ambient_light_source = 3
+ambient_light_color = Color(0.24, 0.28, 0.36, 1)
+ambient_light_energy = 0.48
+glow_enabled = true
+glow_intensity = 0.85
+glow_bloom = 0.32
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_planet"]
+shader = ExtResource("2_planet_shader")
+shader_parameter/star_dir = Vector3(0.421, 0.361, 0.832)
+shader_parameter/deep_ocean_color = Color(0.03, 0.14, 0.28, 1)
+shader_parameter/shallow_sea_color = Color(0.09, 0.44, 0.52, 1)
+shader_parameter/coastal_land_color = Color(0.26, 0.38, 0.25, 1)
+shader_parameter/high_land_color = Color(0.58, 0.31, 0.18, 1)
+shader_parameter/rim_atmo_color = Color(0.36, 0.74, 0.96, 1)
+shader_parameter/sea_level = 0.51
+shader_parameter/spin_speed = 0.012
+
+[sub_resource type="SphereMesh" id="SphereMesh_planet"]
+radius = 320.0
+height = 640.0
+radial_segments = 64
+rings = 32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_clouds"]
+transparency = 1
+albedo_color = Color(0.92, 0.94, 0.98, 0.18)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_clouds"]
+radius = 325.0
+height = 650.0
+radial_segments = 56
+rings = 28
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_red_dwarf"]
+shader = ExtResource("5_star_glow")
+shader_parameter/core_color = Color(1, 0.62, 0.32, 1)
+shader_parameter/outer_color = Color(0.95, 0.14, 0.04, 1)
+shader_parameter/falloff_power = 1.9
+shader_parameter/intensity = 2.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_red_dwarf"]
+radius = 28.0
+height = 56.0
+radial_segments = 40
+rings = 20
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_star_halo"]
+shader = ExtResource("5_star_glow")
+shader_parameter/core_color = Color(1, 0.22, 0.06, 1)
+shader_parameter/outer_color = Color(0.75, 0.02, 0.01, 1)
+shader_parameter/falloff_power = 3.8
+shader_parameter/intensity = 1.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_star_halo"]
+radius = 175.0
+height = 350.0
+radial_segments = 40
+rings = 20
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blast"]
+shader = ExtResource("5_star_glow")
+shader_parameter/core_color = Color(1, 0.99, 0.95, 1)
+shader_parameter/outer_color = Color(1, 0.45, 0.14, 1)
+shader_parameter/falloff_power = 2.4
+shader_parameter/intensity = 6.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_blast"]
+radius = 55.0
+height = 110.0
+radial_segments = 40
+rings = 20
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shock_ring"]
+shader = ExtResource("5_star_glow")
+shader_parameter/core_color = Color(0.85, 0.95, 1, 1)
+shader_parameter/outer_color = Color(1, 0.52, 0.18, 1)
+shader_parameter/falloff_power = 1.6
+shader_parameter/intensity = 4.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_shock_ring"]
+inner_radius = 48.0
+outer_radius = 56.0
+rings = 64
+ring_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thruster"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.42, 0.88, 1, 0.88)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_thruster"]
+top_radius = 0.08
+bottom_radius = 0.44
+height = 4.6
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_star_pt"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[node name="SpaceCreditsWorld" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_space")
+
+[node name="StarLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.892, -0.163, 0.421, 0, 0.932, 0.361, -0.452, -0.322, 0.832, 24, 18, 800)
+light_color = Color(1, 0.72, 0.54, 1)
+light_energy = 2.65
+sky_mode = 1
+
+[node name="Starfield" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_star_pt")
+
+[node name="ExoPlanet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, -238, -620)
+mesh = SubResource("SphereMesh_planet")
+material_override = SubResource("ShaderMaterial_planet")
+
+[node name="CloudShell" type="MeshInstance3D" parent="ExoPlanet"]
+mesh = SubResource("SphereMesh_clouds")
+material_override = SubResource("StandardMaterial3D_clouds")
+
+[node name="RedDwarfStar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 12, 1650)
+mesh = SubResource("SphereMesh_red_dwarf")
+material_override = SubResource("ShaderMaterial_red_dwarf")
+
+[node name="StarHalo" type="MeshInstance3D" parent="RedDwarfStar"]
+mesh = SubResource("SphereMesh_star_halo")
+material_override = SubResource("ShaderMaterial_star_halo")
+
+[node name="SupernovaBlast" type="MeshInstance3D" parent="RedDwarfStar"]
+visible = false
+mesh = SubResource("SphereMesh_blast")
+material_override = SubResource("ShaderMaterial_blast")
+
+[node name="ShockRing" type="MeshInstance3D" parent="RedDwarfStar"]
+visible = false
+mesh = SubResource("TorusMesh_shock_ring")
+material_override = SubResource("ShaderMaterial_shock_ring")
+
+[node name="DropshipCutscene" parent="." instance=ExtResource("3_dropship")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -18, -260)
+
+[node name="DoorLeftClosed" parent="DropshipCutscene" instance=ExtResource("4_doorpanel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.705, 0.725, 7.08)
+
+[node name="DoorRightClosed" parent="DropshipCutscene" instance=ExtResource("4_doorpanel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.705, 0.725, 7.08)
+
+[node name="ThrusterLeft" type="Node3D" parent="DropshipCutscene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.79, 2.77, 4.3)
+
+[node name="Plume" type="MeshInstance3D" parent="DropshipCutscene/ThrusterLeft"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 2.3)
+mesh = SubResource("CylinderMesh_thruster")
+material_override = SubResource("StandardMaterial3D_thruster")
+
+[node name="ThrusterRight" type="Node3D" parent="DropshipCutscene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.79, 2.77, 4.3)
+
+[node name="Plume" type="MeshInstance3D" parent="DropshipCutscene/ThrusterRight"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 2.3)
+mesh = SubResource("CylinderMesh_thruster")
+material_override = SubResource("StandardMaterial3D_thruster")
+
+[node name="ShipBeacon" type="OmniLight3D" parent="DropshipCutscene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.0, -3.0)
+light_color = Color(1, 0.52, 0.16, 1)
+light_energy = 3.5
+omni_range = 24.0
+
+[node name="CutsceneCamera" type="Camera3D" parent="."]
+current = true
+fov = 60.0
+far = 4500.0
+
+[node name="CreditsOverlay" type="CanvasLayer" parent="."]
+layer = 6
+
+[node name="WhiteFlashRect" type="ColorRect" parent="CreditsOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="CreditsScroll" type="Control" parent="CreditsOverlay"]
+visible = false
+clip_contents = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CreditsVBox" type="VBoxContainer" parent="CreditsOverlay/CreditsScroll"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 520.0
+offset_right = 360.0
+offset_bottom = 1400.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+mouse_filter = 2
+
+[node name="DialoguePanel" type="PanelContainer" parent="CreditsOverlay"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -158.0
+offset_right = 380.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="CreditsOverlay/DialoguePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="CreditsOverlay/DialoguePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SpeakerLabel" type="Label" parent="CreditsOverlay/DialoguePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "[RADIO // ORBITAL CONTROL]"
+
+[node name="DialogueLabel" type="Label" parent="CreditsOverlay/DialoguePanel/Margin/VBox"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 16
+text = "..."
+autowrap_mode = 3
+
+[node name="CaptionLabel" type="Label" parent="CreditsOverlay"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -54.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.94, 0.96, 0.99, 1)
+theme_override_font_sizes/font_size = 15
+text = "DROPSHIP SAR-01 // ESCAPING SECTOR 01 ORBIT (6/6 BLACK BOXES)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="CreditsOverlay"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -196.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = 44.0
+grow_horizontal = 0
+text = "Return to Menu [ESC]"

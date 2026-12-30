@@ -1,0 +1,260 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/rover_vehicle.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_rover.glb" id="2_chassis"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_rover_wheel.glb" id="3_wheel"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_black_box.glb" id="4_black_box"]
+[ext_resource type="Script" path="res://scripts/rover_interact_area.gd" id="5_interact"]
+
+[ext_resource type="PackedScene" path="res://assets/models/prop_rover_aki.glb" id="6_aki"]
+
+[ext_resource type="PackedScene" path="res://assets/models/prop_rover_damage_light.glb" id="7_damage_light"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_rover_damage_heavy.glb" id="8_damage_heavy"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_rover_wreck.glb" id="9_wreck"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_rover_wheel_wreck.glb" id="10_wreck_wheel"]
+[ext_resource type="Script" path="res://scripts/rover_damage_fx.gd" id="11_damage_fx"]
+
+[sub_resource type="StandardMaterial3D" id="AkiTrayMaterial"]
+albedo_color = Color(0.12, 0.15, 0.17, 1)
+metallic = 0.65
+roughness = 0.62
+
+[sub_resource type="BoxMesh" id="AkiTrayMesh"]
+material = SubResource("AkiTrayMaterial")
+size = Vector3(0.37, 0.04, 0.28)
+
+[sub_resource type="BoxShape3D" id="AkiInteractShape"]
+size = Vector3(0.54, 0.48, 0.44)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_Skid"]
+radius = 0.48
+height = 1.15
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hull"]
+size = Vector3(1.36, 0.74, 1.96)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_driver"]
+size = Vector3(1.84, 1.56, 1.48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cargo"]
+size = Vector3(1.18, 0.92, 1.05)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rover"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:driver_peer_id")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:cargo_item")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:headlights_on")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:forward_speed")
+properties/5/spawn = true
+properties/5/replication_mode = 1
+properties/6/path = NodePath(".:steer_angle")
+properties/6/spawn = true
+properties/6/replication_mode = 1
+properties/7/path = NodePath(".:rover_battery")
+properties/7/spawn = true
+properties/7/replication_mode = 1
+properties/8/path = NodePath(".:rover_fuel")
+properties/8/spawn = true
+properties/8/replication_mode = 1
+properties/9/path = NodePath(".:passenger_peer_id")
+properties/9/spawn = true
+properties/9/replication_mode = 2
+properties/10/path = NodePath(".:aki_installed")
+properties/10/spawn = true
+properties/10/replication_mode = 2
+properties/11/path = NodePath(".:rover_health")
+properties/11/spawn = true
+properties/11/replication_mode = 2
+properties/12/path = NodePath(".:burn_remaining")
+properties/12/spawn = true
+properties/12/replication_mode = 1
+properties/13/path = NodePath(".:rover_exploded")
+properties/13/spawn = true
+properties/13/replication_mode = 2
+properties/14/path = NodePath(".:wreck_smoke_remaining")
+properties/14/spawn = true
+properties/14/replication_mode = 1
+properties/15/path = NodePath(".:quicksand_sink")
+properties/15/spawn = true
+properties/15/replication_mode = 1
+
+[node name="RoverVehicle" type="CharacterBody3D"]
+collision_layer = 1
+collision_mask = 1
+floor_stop_on_slope = true
+floor_block_on_wall = false
+floor_max_angle = 1.08
+floor_snap_length = 0.45
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, 0)
+shape = SubResource("CapsuleShape3D_Skid")
+
+[node name="UpperHullCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0)
+shape = SubResource("BoxShape3D_hull")
+
+[node name="BodyPivot" type="Node3D" parent="."]
+
+[node name="ChassisMesh" parent="BodyPivot" instance=ExtResource("2_chassis")]
+
+[node name="ChassisDamageLight" parent="BodyPivot" instance=ExtResource("7_damage_light")]
+visible = false
+
+[node name="ChassisDamageHeavy" parent="BodyPivot" instance=ExtResource("8_damage_heavy")]
+visible = false
+
+[node name="ChassisWreck" parent="BodyPivot" instance=ExtResource("9_wreck")]
+visible = false
+
+[node name="DamageFX" type="Node3D" parent="BodyPivot"]
+script = ExtResource("11_damage_fx")
+
+[node name="WheelFLPivot" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.35, -0.86)
+
+[node name="WheelMesh" parent="BodyPivot/WheelFLPivot" instance=ExtResource("3_wheel")]
+
+[node name="WreckWheel" parent="BodyPivot/WheelFLPivot" instance=ExtResource("10_wreck_wheel")]
+visible = false
+
+[node name="WheelFRPivot" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.35, -0.86)
+
+[node name="WheelMesh" parent="BodyPivot/WheelFRPivot" instance=ExtResource("3_wheel")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="WreckWheel" parent="BodyPivot/WheelFRPivot" instance=ExtResource("10_wreck_wheel")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+visible = false
+
+[node name="WheelRLPivot" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.35, 0.86)
+
+[node name="WheelMesh" parent="BodyPivot/WheelRLPivot" instance=ExtResource("3_wheel")]
+
+[node name="WreckWheel" parent="BodyPivot/WheelRLPivot" instance=ExtResource("10_wreck_wheel")]
+visible = false
+
+[node name="WheelRRPivot" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.35, 0.86)
+
+[node name="WheelMesh" parent="BodyPivot/WheelRRPivot" instance=ExtResource("3_wheel")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="WreckWheel" parent="BodyPivot/WheelRRPivot" instance=ExtResource("10_wreck_wheel")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+visible = false
+
+[node name="AkiMount" type="Node3D" parent="BodyPivot"]
+position = Vector3(0, 0.77, -1.03)
+
+[node name="Tray" type="MeshInstance3D" parent="BodyPivot/AkiMount"]
+mesh = SubResource("AkiTrayMesh")
+
+[node name="MountedAki" parent="BodyPivot/AkiMount" instance=ExtResource("6_aki")]
+position = Vector3(0, 0.136, 0)
+
+[node name="AkiInteract" type="Area3D" parent="BodyPivot/AkiMount"]
+position = Vector3(0, 0.16, -0.07)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_interact")
+role = "aki"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyPivot/AkiMount/AkiInteract"]
+shape = SubResource("AkiInteractShape")
+
+[node name="CargoBlackBox" parent="BodyPivot" instance=ExtResource("4_black_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.76)
+visible = false
+
+[node name="DriverSeat" type="Marker3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -0.08)
+
+[node name="Eye" type="Marker3D" parent="BodyPivot/DriverSeat"]
+position = Vector3(0, 0.94, -0.12)
+
+[node name="PassengerSeat" type="Marker3D" parent="BodyPivot"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.62, 0.78)
+
+[node name="Eye" type="Marker3D" parent="BodyPivot/PassengerSeat"]
+position = Vector3(0, 0.94, -0.08)
+
+[node name="FirstPersonCam" type="Camera3D" parent="BodyPivot"]
+position = Vector3(0, 1.50, -0.20)
+fov = 80.0
+far = 1800.0
+
+[node name="HeadlightL" type="SpotLight3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, -0.34, 0.72, -1.2)
+light_color = Color(0.96, 0.98, 1, 1)
+light_energy = 8.8
+shadow_enabled = true
+spot_range = 60.0
+spot_attenuation = 0.68
+spot_angle = 46.0
+spot_angle_attenuation = 0.75
+
+[node name="HeadlightR" type="SpotLight3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0.34, 0.72, -1.2)
+light_color = Color(0.96, 0.98, 1, 1)
+light_energy = 8.8
+shadow_enabled = true
+spot_range = 60.0
+spot_attenuation = 0.68
+spot_angle = 46.0
+spot_angle_attenuation = 0.75
+
+[node name="ChaseArm" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 1.95, 0.2)
+spring_length = 4.6
+margin = 0.25
+
+[node name="ChaseCamera" type="Camera3D" parent="ChaseArm"]
+fov = 75.0
+far = 1800.0
+
+[node name="DriverInteract" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.25)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_interact")
+role = "driver"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DriverInteract"]
+shape = SubResource("BoxShape3D_driver")
+
+[node name="CargoInteract" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.92)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_interact")
+role = "cargo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CargoInteract"]
+shape = SubResource("BoxShape3D_cargo")
+
+[node name="ExitPointL" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 0.2, -0.1)
+
+[node name="ExitPointR" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.2, -0.1)
+
+[node name="ExitPointRear" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 2.35)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_rover")

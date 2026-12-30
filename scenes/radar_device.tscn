@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/radar_device.gd" id="1_device"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_radar.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/radar_display.gd" id="3_display"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_radar_broken.glb" id="4_broken"]
+
+[node name="RadarDevice" type="Node3D"]
+script = ExtResource("1_device")
+
+[node name="RadarMesh" parent="." instance=ExtResource("2_model")]
+
+[node name="BrokenMesh" parent="." instance=ExtResource("4_broken")]
+visible = false
+
+[node name="RadarViewport" type="SubViewport" parent="."]
+disable_3d = true
+gui_disable_input = true
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="RadarDisplay" type="Control" parent="RadarViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_display")
