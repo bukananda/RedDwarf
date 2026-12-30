@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/prop_lookout_outpost.glb" id="1_tower"]
 [ext_resource type="PackedScene" path="res://assets/models/prop_telescope.glb" id="2_telescope"]
 [ext_resource type="Script" path="res://scripts/telescope_interactable.gd" id="3_tele_script"]
 [ext_resource type="PackedScene" path="res://assets/models/char_survivor_scientist.glb" id="4_survivor"]
 [ext_resource type="Script" path="res://scripts/survivor_lootable.gd" id="5_surv_loot"]
+[ext_resource type="PackedScene" path="res://scenes/rain_collector.tscn" id="6_rain_collector"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tele"]
 size = Vector3(1.05, 1.75, 1.05)
@@ -65,3 +66,6 @@ script = ExtResource("3_tele_script")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LookoutTelescope/TelescopeInteract"]
 shape = SubResource("BoxShape3D_tele")
+
+[node name="RainCollector" parent="." instance=ExtResource("6_rain_collector")]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, 3.1, 9.6, 2.75)

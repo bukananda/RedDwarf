@@ -69,13 +69,13 @@ visible = false
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.12)
-light_color = Color(1, 0.95, 0.88, 1)
-light_energy = 7.2
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 14.5
 shadow_enabled = true
-spot_range = 42.0
-spot_attenuation = 0.72
-spot_angle = 40.0
-spot_angle_attenuation = 0.78
+spot_range = 64.0
+spot_attenuation = 0.52
+spot_angle = 46.0
+spot_angle_attenuation = 0.65
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_sync")

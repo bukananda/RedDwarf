@@ -43,6 +43,7 @@
 [ext_resource type="PackedScene" path="res://scenes/aki_charger.tscn" id="41_aki_charger"]
 [ext_resource type="Script" path="res://scripts/black_box_bay.gd" id="42_black_box_bay"]
 [ext_resource type="Script" path="res://scripts/departure_console_interactable.gd" id="43_departure_console"]
+[ext_resource type="PackedScene" path="res://scenes/rain_collector.tscn" id="44_rain_collector"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_reddwarf"]
 sky_top_color = Color(0.16, 0.08, 0.14, 1)
@@ -119,6 +120,15 @@ properties/10/replication_mode = 2
 properties/11/path = NodePath(".:ascent_progress")
 properties/11/spawn = true
 properties/11/replication_mode = 1
+properties/12/path = NodePath(".:start_time_hours")
+properties/12/spawn = true
+properties/12/replication_mode = 2
+properties/13/path = NodePath(".:without_timer")
+properties/13/spawn = true
+properties/13/replication_mode = 2
+properties/14/path = NodePath(".:timer_expired")
+properties/14/spawn = true
+properties/14/replication_mode = 2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rack_dock"]
 size = Vector3(0.76, 0.14, 0.18)
@@ -517,6 +527,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.35)
 light_color = Color(1, 0.28, 0.1, 1)
 light_energy = 0.75
 omni_range = 3.5
+
+[node name="RainCollector" parent="ResearchOutpost" instance=ExtResource("44_rain_collector")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.95, 0, 0.65)
 
 [node name="CoverRocks" type="Node3D" parent="."]
 

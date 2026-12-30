@@ -6,6 +6,7 @@ extends Node3D
 signal loot_changed
 
 const MAX_LOOT_ITEMS: int = 4
+const CORPSE_GHOST_SCRIPT := preload("res://scripts/corpse_ghost_fx.gd")
 const LOOT_POOL := [
 	"medkit",
 	"antidote",
@@ -27,10 +28,28 @@ const LOOT_POOL := [
 var loot_items: Array[Dictionary] = []
 var has_been_searched: bool = false
 var _last_rolled_seed: int = -1
+var _ghost_fx: Node3D = null
 
 
 func _ready() -> void:
 	add_to_group("lootable_survivors")
+	var found_ghost: Node3D = null
+	for ch in get_children():
+		if ch is Node3D and (str(ch.name).begins_with("CorpseGhost") or ch.get_script() == CORPSE_GHOST_SCRIPT):
+			if found_ghost == null:
+				found_ghost = ch as Node3D
+			else:
+				remove_child(ch)
+				ch.queue_free()
+	_ghost_fx = found_ghost
+	if _ghost_fx == null:
+		var g := CORPSE_GHOST_SCRIPT.new() as Node3D
+		if g != null:
+			g.name = "CorpseGhost"
+			add_child(g)
+			_ghost_fx = g
+	elif _ghost_fx.has_method("force_refresh_placement"):
+		_ghost_fx.call("force_refresh_placement")
 	if _last_rolled_seed == -1:
 		var world := get_tree().get_first_node_in_group("world_sector")
 		var seed_val := int(world.get("world_seed")) if world != null else 104729
@@ -41,6 +60,8 @@ func roll_loot(world_seed: int) -> void:
 	_last_rolled_seed = world_seed
 	has_been_searched = false
 	loot_items.clear()
+	if _ghost_fx != null and is_instance_valid(_ghost_fx) and _ghost_fx.has_method("force_refresh_placement"):
+		_ghost_fx.call("force_refresh_placement")
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(abs(hash("%d:%d:%s" % [world_seed, loot_seed_salt, str(name)])))

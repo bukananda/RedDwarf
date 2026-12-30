@@ -7,12 +7,11 @@
 [ext_resource type="Script" uid="uid://du372sy2rpftc" path="res://scripts/inventory_hud.gd" id="5_inv_hud"]
 [ext_resource type="Script" uid="uid://cm1rnwdxfsvqj" path="res://scripts/loot_menu.gd" id="6_loot_menu"]
 [ext_resource type="Script" uid="uid://c7a8lalisl4kj" path="res://scripts/telescope_overlay.gd" id="7_tele_overlay"]
-[ext_resource type="Script" path="res://scripts/rover_telemetry_hud.gd" id="8_rover_hud"]
-
-[ext_resource type="Script" path="res://scripts/bts_wiring_menu.gd" id="9_wiring_menu"]
-[ext_resource type="Script" path="res://scripts/quicksand_escape_hud.gd" id="10_quicksand_hud"]
-[ext_resource type="Script" path="res://scripts/minimap_hud.gd" id="11_minimap_hud"]
-[ext_resource type="Script" path="res://scripts/tutorial_book_menu.gd" id="12_tutorial_menu"]
+[ext_resource type="Script" uid="uid://c28lr3qjd1127" path="res://scripts/rover_telemetry_hud.gd" id="8_rover_hud"]
+[ext_resource type="Script" uid="uid://fxvng7wb0y86" path="res://scripts/bts_wiring_menu.gd" id="9_wiring_menu"]
+[ext_resource type="Script" uid="uid://daj5bstjdu6he" path="res://scripts/quicksand_escape_hud.gd" id="10_quicksand_hud"]
+[ext_resource type="Script" uid="uid://b882ajua5yx6i" path="res://scripts/minimap_hud.gd" id="11_minimap_hud"]
+[ext_resource type="Script" uid="uid://b3ri4wqbla03v" path="res://scripts/tutorial_book_menu.gd" id="12_tutorial_menu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_retro"]
 shader = ExtResource("3_retro_shader")
@@ -23,6 +22,8 @@ shader_parameter/vignette_strength = 0.25
 shader_parameter/dizzy_strength = 0.0
 shader_parameter/heat_strength = 0.0
 shader_parameter/cold_strength = 0.0
+shader_parameter/low_hp_strength = 0.0
+shader_parameter/rain_drops_strength = 0.0
 shader_parameter/lightning_flash = 0.0
 
 [node name="Main" type="Node3D" unique_id=2134155894 groups=["world_item_manager"]]
@@ -100,15 +101,15 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Start Solo (Offline)"
 
-[node name="CrewCountRow" type="HBoxContainer" parent="CanvasLayer/LobbyPanel/Margin/VBox"]
+[node name="CrewCountRow" type="HBoxContainer" parent="CanvasLayer/LobbyPanel/Margin/VBox" unique_id=177992105]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="CrewCountLabel" type="Label" parent="CanvasLayer/LobbyPanel/Margin/VBox/CrewCountRow"]
+[node name="CrewCountLabel" type="Label" parent="CanvasLayer/LobbyPanel/Margin/VBox/CrewCountRow" unique_id=900434198]
 layout_mode = 2
 text = "Multiplayer Crew:"
 
-[node name="CrewCountSelect" type="OptionButton" parent="CanvasLayer/LobbyPanel/Margin/VBox/CrewCountRow"]
+[node name="CrewCountSelect" type="OptionButton" parent="CanvasLayer/LobbyPanel/Margin/VBox/CrewCountRow" unique_id=1528000439]
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -172,11 +173,15 @@ layout_mode = 2
 button_pressed = true
 text = "Freeze Time (Clock Paused)"
 
-[node name="CustomFlatWorldCheck" type="CheckBox" parent="CanvasLayer/LobbyPanel/Margin/VBox/CustomBox"]
+[node name="CustomNoTimerCheck" type="CheckBox" parent="CanvasLayer/LobbyPanel/Margin/VBox/CustomBox" unique_id=1183700006]
+layout_mode = 2
+text = "Without Timer (No Time Limit)"
+
+[node name="CustomFlatWorldCheck" type="CheckBox" parent="CanvasLayer/LobbyPanel/Margin/VBox/CustomBox" unique_id=159622306]
 layout_mode = 2
 text = "Flat World (Gentle Terrain)"
 
-[node name="CustomEarlyMonsterCheck" type="CheckBox" parent="CanvasLayer/LobbyPanel/Margin/VBox/CustomBox"]
+[node name="CustomEarlyMonsterCheck" type="CheckBox" parent="CanvasLayer/LobbyPanel/Margin/VBox/CustomBox" unique_id=896174239]
 layout_mode = 2
 text = "Early Monster (Spawn Immediately)"
 
@@ -184,19 +189,17 @@ text = "Early Monster (Spawn Immediately)"
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="TimeHeader" type="HBoxContainer" parent="CanvasLayer/LobbyPanel/Margin/VBox/CustomBox/TimeRow"]
+[node name="TimeHeader" type="HBoxContainer" parent="CanvasLayer/LobbyPanel/Margin/VBox/CustomBox/TimeRow" unique_id=1122854803]
 layout_mode = 2
 mouse_filter = 2
 
 [node name="TimeLabel" type="Label" parent="CanvasLayer/LobbyPanel/Margin/VBox/CustomBox/TimeRow/TimeHeader" unique_id=668374570]
 layout_mode = 2
-mouse_filter = 2
-text = "Time:"
+text = "Start Time:"
 
 [node name="TimeValueLabel" type="Label" parent="CanvasLayer/LobbyPanel/Margin/VBox/CustomBox/TimeRow/TimeHeader" unique_id=343950907]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 2
 text = "06:00 (Dawn)"
 horizontal_alignment = 2
 
@@ -204,10 +207,8 @@ horizontal_alignment = 2
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 size_flags_horizontal = 3
-min_value = 6.0
-max_value = 22.0
-step = 0.5
-value = 6.0
+max_value = 1439.0
+value = 360.0
 
 [node name="WeatherRow" type="HBoxContainer" parent="CanvasLayer/LobbyPanel/Margin/VBox/CustomBox" unique_id=1422377193]
 layout_mode = 2
@@ -221,41 +222,41 @@ text = "Weather:"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="WaitingBox" type="VBoxContainer" parent="CanvasLayer/LobbyPanel/Margin/VBox"]
+[node name="WaitingBox" type="VBoxContainer" parent="CanvasLayer/LobbyPanel/Margin/VBox" unique_id=1029090281]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="WaitingTitleLabel" type="Label" parent="CanvasLayer/LobbyPanel/Margin/VBox/WaitingBox"]
+[node name="WaitingTitleLabel" type="Label" parent="CanvasLayer/LobbyPanel/Margin/VBox/WaitingBox" unique_id=2118886945]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.35, 0.88, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "CREW STAGING: WAITING FOR ALL PLAYERS"
 horizontal_alignment = 1
 
-[node name="WaitingCountLabel" type="Label" parent="CanvasLayer/LobbyPanel/Margin/VBox/WaitingBox"]
+[node name="WaitingCountLabel" type="Label" parent="CanvasLayer/LobbyPanel/Margin/VBox/WaitingBox" unique_id=832093507]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.82, 0.34, 1)
 theme_override_font_sizes/font_size = 18
 text = "Crew Joined: 1 / 2"
 horizontal_alignment = 1
 
-[node name="WaitingRosterLabel" type="Label" parent="CanvasLayer/LobbyPanel/Margin/VBox/WaitingBox"]
+[node name="WaitingRosterLabel" type="Label" parent="CanvasLayer/LobbyPanel/Margin/VBox/WaitingBox" unique_id=1079634998]
 layout_mode = 2
 text = "Waiting for crewmates to connect..."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="CancelLobbyButton" type="Button" parent="CanvasLayer/LobbyPanel/Margin/VBox/WaitingBox"]
+[node name="CancelLobbyButton" type="Button" parent="CanvasLayer/LobbyPanel/Margin/VBox/WaitingBox" unique_id=168845248]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 text = "Cancel / Leave Lobby"
 
-[node name="CreditsButton" type="Button" parent="CanvasLayer/LobbyPanel/Margin/VBox"]
+[node name="CreditsButton" type="Button" parent="CanvasLayer/LobbyPanel/Margin/VBox" unique_id=972701028]
 layout_mode = 2
 text = "Credits"
 
-[node name="ExitGameButton" type="Button" parent="CanvasLayer/LobbyPanel/Margin/VBox"]
+[node name="ExitGameButton" type="Button" parent="CanvasLayer/LobbyPanel/Margin/VBox" unique_id=358186402]
 layout_mode = 2
 text = "Exit Game"
 
@@ -266,13 +267,18 @@ horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="HudPanel" type="PanelContainer" parent="CanvasLayer" unique_id=121188859]
+anchors_preset = 10
+anchor_right = 1.0
 offset_left = 16.0
 offset_top = 16.0
-offset_right = 470.0
+offset_right = -246.0
 offset_bottom = 86.0
+grow_horizontal = 2
+mouse_filter = 2
 
 [node name="Margin" type="MarginContainer" parent="CanvasLayer/HudPanel" unique_id=1185780760]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 12
@@ -280,15 +286,20 @@ theme_override_constants/margin_bottom = 8
 
 [node name="VBox" type="VBoxContainer" parent="CanvasLayer/HudPanel/Margin" unique_id=259495212]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 4
 
 [node name="PhaseLabel" type="Label" parent="CanvasLayer/HudPanel/Margin/VBox" unique_id=902146209]
 layout_mode = 2
+theme_override_font_sizes/font_size = 13
 text = "Time: 06:00 (Dawn) | Seed: 104729"
+autowrap_mode = 3
 
 [node name="ControlsLabel" type="Label" parent="CanvasLayer/HudPanel/Margin/VBox" unique_id=1759384435]
 layout_mode = 2
+theme_override_font_sizes/font_size = 13
 text = "WASD: Move | Shift: Sprint | C: Crouch | F: Light | Q/1-8: Switch | LMB/RMB: Use/Recharge | G: Drop | X: Remove Bag | E: Take/Loot | V: Camera | F3/B: Flight"
+autowrap_mode = 3
 
 [node name="Crosshair" type="Label" parent="CanvasLayer" unique_id=304870275]
 visible = false
@@ -371,7 +382,7 @@ grow_vertical = 0
 mouse_filter = 2
 script = ExtResource("8_rover_hud")
 
-[node name="QuicksandEscapeHud" type="Control" parent="CanvasLayer"]
+[node name="QuicksandEscapeHud" type="Control" parent="CanvasLayer" unique_id=2024493865]
 visible = false
 layout_mode = 3
 anchors_preset = 8
@@ -388,14 +399,12 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("10_quicksand_hud")
 
-[node name="MinimapHud" type="Control" parent="CanvasLayer"]
+[node name="MinimapHud" type="Control" parent="CanvasLayer" unique_id=1615613203]
 visible = false
 layout_mode = 3
 anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 0.0
 anchor_right = 1.0
-anchor_bottom = 0.0
 offset_left = -232.0
 offset_top = 16.0
 offset_right = -16.0
@@ -531,7 +540,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("7_tele_overlay")
 
-[node name="BTSWiringMenu" type="Control" parent="CanvasLayer"]
+[node name="BTSWiringMenu" type="Control" parent="CanvasLayer" unique_id=47122398]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -541,7 +550,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("9_wiring_menu")
 
-[node name="TutorialBookMenu" type="Control" parent="CanvasLayer"]
+[node name="TutorialBookMenu" type="Control" parent="CanvasLayer" unique_id=217456965]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -552,10 +561,10 @@ grow_vertical = 2
 script = ExtResource("12_tutorial_menu")
 
 [connection signal="pressed" from="CanvasLayer/LobbyPanel/Margin/VBox/SoloButton" to="." method="_on_solo_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/LobbyPanel/Margin/VBox/CreditsButton" to="." method="_on_credits_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/LobbyPanel/Margin/VBox/ExitGameButton" to="." method="_on_lobby_exit_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/LobbyPanel/Margin/VBox/HostButton" to="." method="_on_host_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/LobbyPanel/Margin/VBox/JoinRow/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/LobbyPanel/Margin/VBox/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/LobbyPanel/Margin/VBox/ExitGameButton" to="." method="_on_lobby_exit_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/DeathPanel/Margin/VBox/SpectateButton" to="." method="_on_spectate_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/DeathPanel/Margin/VBox/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/DeathPanel/Margin/VBox/BackLobbyButton" to="." method="_on_back_lobby_button_pressed"]

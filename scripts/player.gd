@@ -68,6 +68,7 @@ const WATER_BOTTLE_ITEM_SCENE := preload("res://scenes/water_bottle.tscn")
 const MEDKIT_PROP_SCENE := preload("res://assets/models/prop_medkit.glb")
 const MEDKIT_ITEM_SCENE := preload("res://scenes/medkit_item.tscn")
 const ANTIDOTE_PROP_SCENE := preload("res://assets/models/prop_antidote.glb")
+const CORPSE_GHOST_SCRIPT := preload("res://scripts/corpse_ghost_fx.gd")
 const ANTIDOTE_ITEM_SCENE := preload("res://scenes/antidote_item.tscn")
 const ROVER_CASE_PROP_SCENE := preload("res://assets/models/prop_rover_case.glb")
 const ROVER_CASE_ITEM_SCENE := preload("res://scenes/rover_case_item.tscn")
@@ -350,6 +351,7 @@ var _dead_fall_roll: float = 0.0
 var _dead_impact_bounced: bool = false
 var _was_dead_visual: bool = false
 var _dead_interact_area: Area3D = null
+var _dead_ghost_fx: Node3D = null
 
 @onready var body_collision: CollisionShape3D = $CollisionShape3D
 @onready var head: Node3D = $Head
@@ -934,6 +936,10 @@ func get_active_bottle_water() -> float:
 	return get_slot_water_level(active_slot)
 
 
+func get_active_bottle_toxic() -> bool:
+	return get_slot_water_toxic(active_slot)
+
+
 func _set_slot_water_level(idx: int, level: float) -> void:
 	var levels := get_water_levels()
 	if idx < 0 or idx >= levels.size():
@@ -1415,6 +1421,27 @@ func scoop_pond_water() -> bool:
 	water_bottle_model.position = WATER_BOTTLE_VIEW_REST + Vector3(0.0, -0.14, -0.10)
 	_apply_flashlight_visuals(true)
 	return true
+
+
+func fill_held_clean_water(new_level: float) -> bool:
+	if active_item != "water_bottle" or not has_water_bottle:
+		return false
+	var cur := get_slot_water_level(active_slot)
+	if (cur > 0.5 and get_slot_water_toxic(active_slot)) or cur >= 99.5:
+		return false
+	_set_slot_water_level(active_slot, clampf(new_level, 0.0, 100.0))
+	_set_slot_water_toxic(active_slot, false)
+	water_bottle_model.position = WATER_BOTTLE_VIEW_REST + Vector3(0.0, -0.14, -0.10)
+	_apply_flashlight_visuals(true)
+	return true
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_fill_held_clean_water(new_level: float) -> void:
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id != 0 and sender_id != 1:
+		return
+	fill_held_clean_water(new_level)
 
 
 func use_held_water_bottle() -> bool:
@@ -2018,6 +2045,14 @@ func _sync_dead_body_shape(dead_state: bool) -> void:
 	if _dead_interact_area != null and is_instance_valid(_dead_interact_area):
 		_dead_interact_area.collision_layer = 2 if dead_state else 0
 		_dead_interact_area.monitorable = dead_state
+	if dead_state and (_dead_ghost_fx == null or not is_instance_valid(_dead_ghost_fx)):
+		var g := CORPSE_GHOST_SCRIPT.new() as Node3D
+		if g != null:
+			g.name = "CorpseGhost"
+			add_child(g)
+			_dead_ghost_fx = g
+	if _dead_ghost_fx != null and is_instance_valid(_dead_ghost_fx):
+		_dead_ghost_fx.call("set_enabled", dead_state)
 	if body_collision == null:
 		return
 	var cap := body_collision.shape as CapsuleShape3D
@@ -3742,6 +3777,15 @@ func take_damage(amount: float) -> void:
 	health = maxf(0.0, health - maxf(0.0, amount))
 	if health <= 0.0:
 		_trigger_death()
+
+
+func force_kill_from_supernova() -> void:
+	if is_dead:
+		return
+	if multiplayer != null and multiplayer.has_multiplayer_peer() and not is_multiplayer_authority():
+		return
+	health = 0.0
+	_trigger_death()
 
 
 func _compute_prone_terrain_pitch() -> float:

@@ -329,13 +329,13 @@ visible = false
 
 [node name="Flashlight" type="SpotLight3D" parent="Head"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.16, -0.46)
-light_color = Color(1, 0.95, 0.88, 1)
-light_energy = 7.2
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 14.5
 shadow_enabled = true
-spot_range = 42.0
-spot_attenuation = 0.72
-spot_angle = 40.0
-spot_angle_attenuation = 0.78
+spot_range = 64.0
+spot_attenuation = 0.52
+spot_angle = 46.0
+spot_angle_attenuation = 0.65
 
 [node name="InteractRay" type="RayCast3D" parent="Head"]
 target_position = Vector3(0, 0, -3.2)

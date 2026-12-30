@@ -1,0 +1,202 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/rain_collector.gd" id="1_script"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_body"]
+height = 1.4
+radius = 0.48
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_interact"]
+size = Vector3(1.22, 1.56, 1.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gunmetal"]
+albedo_color = Color(0.18, 0.21, 0.25, 1)
+metallic = 0.65
+roughness = 0.48
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stand"]
+top_radius = 0.44
+bottom_radius = 0.48
+height = 0.12
+
+[sub_resource type="BoxMesh" id="BoxMesh_leg"]
+size = Vector3(0.08, 0.24, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tank"]
+albedo_color = Color(0.24, 0.30, 0.37, 1)
+metallic = 0.48
+roughness = 0.52
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tank"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orange"]
+albedo_color = Color(0.92, 0.42, 0.12, 1)
+metallic = 0.25
+roughness = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_band"]
+top_radius = 0.415
+bottom_radius = 0.415
+height = 0.075
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_funnel"]
+top_radius = 0.56
+bottom_radius = 0.4
+height = 0.26
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_void"]
+albedo_color = Color(0.05, 0.07, 0.1, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_basin"]
+top_radius = 0.49
+bottom_radius = 0.36
+height = 0.18
+
+[sub_resource type="BoxMesh" id="BoxMesh_grille"]
+size = Vector3(0.96, 0.025, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+transparency = 1
+albedo_color = Color(0.18, 0.78, 1, 0.88)
+roughness = 0.12
+emission_enabled = true
+emission = Color(0.12, 0.58, 0.88, 1)
+emission_energy_multiplier = 0.65
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_water"]
+top_radius = 0.46
+bottom_radius = 0.37
+height = 0.06
+
+[sub_resource type="BoxMesh" id="BoxMesh_sight_back"]
+size = Vector3(0.09, 0.64, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sight_fill"]
+albedo_color = Color(0.22, 0.86, 1, 1)
+emission_enabled = true
+emission = Color(0.18, 0.82, 1, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_sight_fill"]
+size = Vector3(0.052, 0.6, 0.025)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spigot"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.14
+
+[sub_resource type="BoxMesh" id="BoxMesh_led"]
+size = Vector3(0.045, 0.045, 0.03)
+
+[node name="RainCollector" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("CylinderShape3D_body")
+
+[node name="InteractHitbox" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractHitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
+shape = SubResource("BoxShape3D_interact")
+
+[node name="StandBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+material_override = SubResource("StandardMaterial3D_gunmetal")
+mesh = SubResource("CylinderMesh_stand")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.16, 0.26)
+material_override = SubResource("StandardMaterial3D_gunmetal")
+mesh = SubResource("BoxMesh_leg")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.16, 0.26)
+material_override = SubResource("StandardMaterial3D_gunmetal")
+mesh = SubResource("BoxMesh_leg")
+
+[node name="LegBL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.16, -0.26)
+material_override = SubResource("StandardMaterial3D_gunmetal")
+mesh = SubResource("BoxMesh_leg")
+
+[node name="LegBR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.16, -0.26)
+material_override = SubResource("StandardMaterial3D_gunmetal")
+mesh = SubResource("BoxMesh_leg")
+
+[node name="TankBody" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+material_override = SubResource("StandardMaterial3D_tank")
+mesh = SubResource("CylinderMesh_tank")
+
+[node name="LowerBand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+material_override = SubResource("StandardMaterial3D_orange")
+mesh = SubResource("CylinderMesh_band")
+
+[node name="UpperBand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0)
+material_override = SubResource("StandardMaterial3D_orange")
+mesh = SubResource("CylinderMesh_band")
+
+[node name="CatchmentRim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+material_override = SubResource("StandardMaterial3D_gunmetal")
+mesh = SubResource("CylinderMesh_funnel")
+
+[node name="FunnelInnerVoid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.295, 0)
+material_override = SubResource("StandardMaterial3D_void")
+mesh = SubResource("CylinderMesh_basin")
+
+[node name="FilterBarA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.385, 0)
+material_override = SubResource("StandardMaterial3D_gunmetal")
+mesh = SubResource("BoxMesh_grille")
+
+[node name="FilterBarB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.385, 0)
+material_override = SubResource("StandardMaterial3D_gunmetal")
+mesh = SubResource("BoxMesh_grille")
+
+[node name="WaterLevelMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_water")
+mesh = SubResource("CylinderMesh_water")
+
+[node name="SightGlassBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.405)
+material_override = SubResource("StandardMaterial3D_void")
+mesh = SubResource("BoxMesh_sight_back")
+
+[node name="SightGlassFill" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.415)
+visible = false
+material_override = SubResource("StandardMaterial3D_sight_fill")
+mesh = SubResource("BoxMesh_sight_fill")
+
+[node name="SpigotPipe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.34, 0.45)
+material_override = SubResource("StandardMaterial3D_gunmetal")
+mesh = SubResource("CylinderMesh_spigot")
+
+[node name="SpigotValve" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.46)
+material_override = SubResource("StandardMaterial3D_orange")
+mesh = SubResource("BoxMesh_led")
+
+[node name="StatusLed" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, 0.415)
+material_override = SubResource("StandardMaterial3D_sight_fill")
+mesh = SubResource("BoxMesh_led")

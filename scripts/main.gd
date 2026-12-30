@@ -6,6 +6,7 @@ const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
 const SPACE_INTRO_SCENE: PackedScene = preload("res://scenes/space_intro_world.tscn")
 const SPACE_CREDITS_SCENE: PackedScene = preload("res://scenes/space_credits_world.tscn")
 const LOBBY_SUPERNOVA_FX_SCRIPT := preload("res://scripts/lobby_supernova_fx.gd")
+const PHANTOM_ASTRONAUT_FX_SCRIPT := preload("res://scripts/phantom_astronaut_fx.gd")
 const DROPPED_FLASHLIGHT_SCENE: PackedScene = preload("res://scenes/dropped_flashlight.tscn")
 const OXYGEN_CANISTER_SCENE: PackedScene = preload("res://scenes/oxygen_canister.tscn")
 const DROPPED_RADAR_SCENE: PackedScene = preload("res://scenes/dropped_radar.tscn")
@@ -69,6 +70,7 @@ const ITEM_SCENES := {
 @onready var custom_immortal_check: CheckBox = $CanvasLayer/LobbyPanel/Margin/VBox/CustomBox/CustomImmortalCheck
 @onready var custom_fly_check: CheckBox = $CanvasLayer/LobbyPanel/Margin/VBox/CustomBox/CustomFlyCheck
 @onready var custom_freeze_check: CheckBox = $CanvasLayer/LobbyPanel/Margin/VBox/CustomBox/CustomFreezeCheck
+@onready var custom_no_timer_check: CheckBox = $CanvasLayer/LobbyPanel/Margin/VBox/CustomBox/CustomNoTimerCheck
 @onready var custom_flat_world_check: CheckBox = $CanvasLayer/LobbyPanel/Margin/VBox/CustomBox/CustomFlatWorldCheck
 @onready var custom_early_monster_check: CheckBox = $CanvasLayer/LobbyPanel/Margin/VBox/CustomBox/CustomEarlyMonsterCheck
 @onready var time_slider: HSlider = $CanvasLayer/LobbyPanel/Margin/VBox/CustomBox/TimeRow/TimeSlider
@@ -141,6 +143,9 @@ var _bts_ping_stream: AudioStreamWAV = null
 var _mission_won: bool = false
 var _departure_launched: bool = false
 var _all_boxes_notified: bool = false
+var _timer_critical_notified: bool = false
+var _timer_supernova_kill_delay: float = 0.0
+var _phantom_fx: Node3D = null
 var _rain_visor_wetness: float = 0.0
 var _is_spectating: bool = false
 var _spectate_index: int = 0
@@ -325,26 +330,35 @@ func _on_flat_world_toggled(pressed: bool) -> void:
 		world_sector.set("flat_world", pressed)
 
 
+func _slider_minutes_to_hours(val: float) -> float:
+	var mins := clampi(int(round(val)), 0, 1439)
+	return float(mins) / 60.0
+
+
 func _on_time_slider_changed(val: float) -> void:
+	var mins := clampi(int(round(val)), 0, 1439)
+	var hh := mins / 60
+	var mm := mins % 60
+	var hour_f := float(mins) / 60.0
 	if time_value_label != null:
-		var hh := int(floor(val))
-		var mm := int(round((val - float(hh)) * 60.0)) % 60
 		var phase_lbl := ""
-		if val < 7.5:
+		if hour_f < 5.0:
+			phase_lbl = "Midnight"
+		elif hour_f < 7.5:
 			phase_lbl = "Dawn"
-		elif val < 11.0:
+		elif hour_f < 11.0:
 			phase_lbl = "Morning"
-		elif val < 15.0:
+		elif hour_f < 15.0:
 			phase_lbl = "Noon"
-		elif val < 17.5:
+		elif hour_f < 17.5:
 			phase_lbl = "Afternoon"
-		elif val < 19.0:
+		elif hour_f < 19.0:
 			phase_lbl = "Dusk"
 		else:
 			phase_lbl = "Night"
 		time_value_label.text = "%02d:%02d (%s)" % [hh, mm, phase_lbl]
 	if world_sector != null and lobby_panel.visible and mode_select != null and mode_select.selected == 1:
-		world_sector.call("set_time_hours", val)
+		world_sector.call("set_time_hours", hour_f)
 	_sync_lobby_sky_star(0.0)
 
 
@@ -366,23 +380,26 @@ func _get_session_settings() -> Dictionary:
 			"immortal": false,
 			"allow_fly": false,
 			"freeze_time": false,
+			"without_timer": false,
 			"flat_world": false,
 			"early_monsters": false,
 			"start_hour": 6.0,
 			"weather_choice": -1,
 		}
+	var start_hour := _slider_minutes_to_hours(time_slider.value) if time_slider != null else 6.0
 	var immortal_on := custom_immortal_check != null and custom_immortal_check.button_pressed
 	var allow_fly := custom_fly_check != null and custom_fly_check.button_pressed
 	var freeze_time := custom_freeze_check != null and custom_freeze_check.button_pressed
+	var without_timer := custom_no_timer_check != null and custom_no_timer_check.button_pressed
 	var flat_world := custom_flat_world_check != null and custom_flat_world_check.button_pressed
 	var early_monsters := custom_early_monster_check != null and custom_early_monster_check.button_pressed
-	var start_hour := time_slider.value if time_slider != null else 6.0
 	var weather_choice := (weather_select.selected - 1) if weather_select != null else -1
 	return {
 		"is_custom": true,
 		"immortal": immortal_on,
 		"allow_fly": allow_fly,
 		"freeze_time": freeze_time,
+		"without_timer": without_timer,
 		"flat_world": flat_world,
 		"early_monsters": early_monsters,
 		"start_hour": start_hour,
@@ -599,8 +616,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _is_pause_menu_open():
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		var cfg := _get_session_settings()
-		if not bool(cfg["is_custom"]):
+		var is_custom_round := bool(_loading_cfg.get("is_custom", false)) or bool(_get_session_settings().get("is_custom", false))
+		if not is_custom_round:
+			return
+		if event.keycode == KEY_P:
+			_ensure_phantom_fx()
+			var local_id_p := multiplayer.get_unique_id() if multiplayer.has_multiplayer_peer() else 1
+			var local_p_key := players_root.get_node_or_null(str(local_id_p)) as Node3D
+			if _phantom_fx != null and local_p_key != null and _phantom_fx.has_method("trigger_debug_spawn"):
+				_phantom_fx.call("trigger_debug_spawn", world_sector, local_p_key)
 			return
 		var can_server := (not multiplayer.has_multiplayer_peer()) or multiplayer.is_server()
 		if not can_server:
@@ -609,10 +633,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			var next_w := (int(world_sector.get("current_weather")) + 1) % 6
 			world_sector.call("set_weather", next_w, true)
 		elif event.keycode == KEY_F7:
-			var h_prev := clampf(float(world_sector.call("get_time_hours")) - 1.0, 6.0, 22.0)
+			var h_prev := fposmod(float(world_sector.call("get_time_hours")) - 1.0, 24.0)
 			world_sector.call("set_time_hours", h_prev)
 		elif event.keycode == KEY_F8:
-			var h_next := clampf(float(world_sector.call("get_time_hours")) + 1.0, 6.0, 22.0)
+			var h_next := fposmod(float(world_sector.call("get_time_hours")) + 1.0, 24.0)
 			world_sector.call("set_time_hours", h_next)
 
 
@@ -630,8 +654,9 @@ func _process(delta: float) -> void:
 		var freeze_tag := " [FROZEN]" if world_sector.get("debug_time_freeze") == true else ""
 		var fly_tag := " | [FLIGHT: Space/C Up/Down]" if (local_p != null and local_p.get("debug_fly") == true) else ""
 		var god_tag := " | [IMMORTAL]" if (local_p != null and local_p.get("immortal") == true) else ""
-		var custom_keys := " | F6:Weather F7/F8:Time" if bool(cfg["is_custom"]) else ""
+		var custom_keys := " | F6:Weather F7/F8:Time P:Phantom" if bool(cfg["is_custom"]) else ""
 		var w_name := str(world_sector.call("get_weather_name")) if world_sector.has_method("get_weather_name") else "Clear"
+		var limit_str := str(world_sector.call("get_formatted_remaining_time")) if world_sector.has_method("get_formatted_remaining_time") else "16:00"
 		var desc_tag := ""
 		if world_sector.get("is_dropship_ascending") == true:
 			var alt_m := int(round(float(world_sector.call("get_dropship_altitude")))) if world_sector.has_method("get_dropship_altitude") else 0
@@ -640,10 +665,11 @@ func _process(delta: float) -> void:
 		elif bool(world_sector.get("is_dropship_descending")):
 			var alt_m := int(round(float(world_sector.call("get_dropship_altitude")))) if world_sector.has_method("get_dropship_altitude") else 0
 			desc_tag = " | ALT: %dm [CLOUD DESCENT]" % alt_m
-		phase_label.text = "Time: %s (%s)%s | Weather: %s%s | Black Boxes: %d/6 | Seed: %d%s%s%s" % [
+		phase_label.text = "Time: %s (%s)%s | Timer: %s | Weather: %s%s | Black Boxes: %d/6 | Seed: %d%s%s%s" % [
 			world_sector.get_formatted_time(),
 			world_sector.get_phase_label(),
 			freeze_tag,
+			limit_str,
 			w_name,
 			desc_tag,
 			_get_secured_black_box_count(),
@@ -652,12 +678,34 @@ func _process(delta: float) -> void:
 			fly_tag,
 			custom_keys,
 		]
+		var rem_h := float(world_sector.call("get_remaining_hours")) if world_sector.has_method("get_remaining_hours") else 16.0
+		if not _timer_critical_notified and world_sector.get("without_timer") != true and rem_h >= 0.0 and rem_h <= 1.0 and not _mission_won and not _departure_launched:
+			_timer_critical_notified = true
+			_bts_flash_text = "RED DWARF CRITICAL: SUPERNOVA IN UNDER 1 HOUR! RETURN TO DROPSHIP!"
+			_bts_flash_color = Color(1.0, 0.28, 0.22)
+			_bts_flash_timer = 6.0
+		if world_sector.get("timer_expired") == true and not _mission_won and not _departure_launched:
+			if _timer_supernova_kill_delay == 0.0:
+				_bts_flash_text = "TIME EXPIRED: RED DWARF SUPERNOVA DETONATION!"
+				_bts_flash_color = Color(1.0, 0.22, 0.16)
+				_bts_flash_timer = 4.0
+			_timer_supernova_kill_delay += delta
+			if _timer_supernova_kill_delay >= 0.9:
+				if local_p != null and not bool(local_p.get("is_dead")) and local_p.has_method("force_kill_from_supernova"):
+					local_p.call("force_kill_from_supernova")
+				elif _is_spectating:
+					_exit_spectator_mode(false)
+					_show_death_panel()
+				elif death_panel != null and death_panel.visible and death_title_label != null and not death_title_label.text.begins_with("TIME EXPIRED"):
+					_show_death_panel()
 		if not _all_boxes_notified and _get_secured_black_box_count() >= 6:
 			_all_boxes_notified = true
 			_bts_flash_text = "ALL 6 BLACK BOXES SECURED: ACTIVATE FLIGHT CONSOLE TO LAUNCH!"
 			_bts_flash_color = Color(0.28, 0.96, 1.0)
 			_bts_flash_timer = 5.5
 		_update_vitals_hud(delta)
+		if _phantom_fx != null and _phantom_fx.has_method("step") and local_p is Node3D:
+			_phantom_fx.call("step", delta, world_sector, local_p)
 		if _is_spectating:
 			_update_spectator_mode(delta)
 	else:
@@ -748,6 +796,34 @@ func _rpc_sync_lobby_waiting_state(joined_count: int, target_count: int, peer_id
 		status_label.text = "All %d crew members connected! Launching expedition..." % _target_player_count
 
 
+func _ensure_phantom_fx() -> void:
+	if _phantom_fx != null and is_instance_valid(_phantom_fx):
+		return
+	var fx := PHANTOM_ASTRONAUT_FX_SCRIPT.new() as Node3D
+	if fx != null:
+		fx.name = "PhantomAstronautFX"
+		add_child(fx)
+		_phantom_fx = fx
+
+
+func _assign_phantom_session_cfg(cfg: Dictionary) -> Dictionary:
+	var out := cfg.duplicate()
+	var prng := RandomNumberGenerator.new()
+	prng.randomize()
+	var chosen_peer := 0
+	if prng.randf() < float(PHANTOM_ASTRONAUT_FX_SCRIPT.SESSION_SPAWN_CHANCE):
+		var peers: Array[int] = [1]
+		if multiplayer.has_multiplayer_peer():
+			peers = [multiplayer.get_unique_id()]
+			for pid in multiplayer.get_peers():
+				peers.append(int(pid))
+		chosen_peer = peers[prng.randi_range(0, peers.size() - 1)]
+	out["phantom_peer_id"] = chosen_peer
+	out["phantom_delay_sec"] = prng.randf_range(float(PHANTOM_ASTRONAUT_FX_SCRIPT.MIN_TRIGGER_DELAY_SEC), float(PHANTOM_ASTRONAUT_FX_SCRIPT.MAX_TRIGGER_DELAY_SEC))
+	out["phantom_side"] = 1 if prng.randi_range(0, 1) == 1 else -1
+	return out
+
+
 func _server_start_multiplayer_expedition() -> void:
 	if not multiplayer.is_server() or _match_started:
 		return
@@ -755,7 +831,7 @@ func _server_start_multiplayer_expedition() -> void:
 	_lobby_waiting = false
 	_loading_ready_peers.clear()
 	_cutscene_skip_broadcasted = false
-	var cfg := _get_session_settings()
+	var cfg := _assign_phantom_session_cfg(_get_session_settings())
 	var seed_val := _resolve_lobby_seed()
 	_rpc_begin_expedition.rpc(seed_val, cfg, false)
 
@@ -764,6 +840,10 @@ func _prepare_round_transition_ui(seed_val: int) -> void:
 	_mission_won = false
 	_departure_launched = false
 	_all_boxes_notified = false
+	_timer_critical_notified = false
+	_timer_supernova_kill_delay = 0.0
+	if _phantom_fx != null and is_instance_valid(_phantom_fx) and _phantom_fx.has_method("reset_round"):
+		_phantom_fx.call("reset_round")
 	_rain_visor_wetness = 0.0
 	_toxic_alarm_cooldown = 0.0
 	_exit_spectator_mode(false)
@@ -864,7 +944,7 @@ func _on_connection_succeeded() -> void:
 		if rover_telemetry_hud != null:
 			rover_telemetry_hud.visible = false
 		lobby_camera.current = false
-		_begin_staged_loading(_resolve_lobby_seed(), _get_session_settings())
+		_begin_staged_loading(_resolve_lobby_seed(), _assign_phantom_session_cfg(_get_session_settings()))
 		return
 	if multiplayer.is_server():
 		_broadcast_lobby_waiting_state()
@@ -876,9 +956,14 @@ func _on_connection_succeeded() -> void:
 
 
 func _begin_staged_loading(seed_override: int = -1, cfg_override: Dictionary = {}, is_late_join: bool = false) -> void:
-	_loading_cfg = cfg_override if not cfg_override.is_empty() else _get_session_settings()
+	_loading_cfg = cfg_override if not cfg_override.is_empty() else _assign_phantom_session_cfg(_get_session_settings())
 	_loading_seed = seed_override if seed_override > 0 else _resolve_lobby_seed()
 	_loading_flat = bool(_loading_cfg.get("flat_world", false))
+	_ensure_phantom_fx()
+	var my_peer_id := multiplayer.get_unique_id() if multiplayer.has_multiplayer_peer() else 1
+	var phantom_on := (not is_late_join) and (int(_loading_cfg.get("phantom_peer_id", 0)) == my_peer_id)
+	if _phantom_fx != null and is_instance_valid(_phantom_fx) and _phantom_fx.has_method("configure_round"):
+		_phantom_fx.call("configure_round", phantom_on, float(_loading_cfg.get("phantom_delay_sec", 90.0)), int(_loading_cfg.get("phantom_side", 1)))
 	if world_sector != null and world_sector.has_method("set_pending_staged_seed"):
 		world_sector.call("set_pending_staged_seed", _loading_seed)
 	_loading_active = true
@@ -1088,7 +1173,7 @@ func _step_loading(delta: float) -> void:
 		3:
 			if _loading_warmup_frames >= 2:
 				if is_srv and world_sector != null:
-					world_sector.configure_session(float(_loading_cfg.get("start_hour", 6.0)), bool(_loading_cfg.get("freeze_time", false)), int(_loading_cfg.get("weather_choice", 0)), bool(_loading_cfg.get("early_monsters", false)))
+					world_sector.configure_session(float(_loading_cfg.get("start_hour", 6.0)), bool(_loading_cfg.get("freeze_time", false)), int(_loading_cfg.get("weather_choice", 0)), bool(_loading_cfg.get("early_monsters", false)), bool(_loading_cfg.get("without_timer", false)))
 					if world_sector.has_method("begin_dropship_descent"):
 						world_sector.begin_dropship_descent()
 						world_sector.set_descent_paused(true)
@@ -1223,7 +1308,7 @@ func _flush_loading_immediately() -> void:
 	if _loading_stage <= 2 and is_srv and world_sector != null:
 		world_sector.call("apply_world_seed_stage", 2, _loading_seed, 1 if _loading_flat else 0)
 	if _loading_stage <= 3 and is_srv and world_sector != null:
-		world_sector.configure_session(float(_loading_cfg.get("start_hour", 6.0)), bool(_loading_cfg.get("freeze_time", false)), int(_loading_cfg.get("weather_choice", 0)), bool(_loading_cfg.get("early_monsters", false)))
+		world_sector.configure_session(float(_loading_cfg.get("start_hour", 6.0)), bool(_loading_cfg.get("freeze_time", false)), int(_loading_cfg.get("weather_choice", 0)), bool(_loading_cfg.get("early_monsters", false)), bool(_loading_cfg.get("without_timer", false)))
 		if world_sector.has_method("begin_dropship_descent"):
 			world_sector.begin_dropship_descent()
 			world_sector.set_descent_paused(true)
@@ -2957,8 +3042,9 @@ func _show_victory_panel() -> void:
 func _show_death_panel() -> void:
 	if _mission_won:
 		return
+	var is_timer_over: bool = world_sector != null and world_sector.get("timer_expired") == true
 	if death_title_label != null:
-		death_title_label.text = "CREW MEMBER LOST"
+		death_title_label.text = "TIME EXPIRED // RED DWARF SUPERNOVA" if is_timer_over else "CREW MEMBER LOST"
 		death_title_label.add_theme_color_override("font_color", Color(1.0, 0.32, 0.28))
 	_free_cursor_unlocked = false
 	_close_wiring_menu()
@@ -2988,9 +3074,15 @@ func _show_death_panel() -> void:
 	var is_host := (not multiplayer.has_multiplayer_peer()) or multiplayer.is_server()
 	retry_button.disabled = not is_host
 	if is_host:
-		death_info_label.text = "Sector Seed: %d\nDeploy again to generate a brand-new valley seed." % world_sector.world_seed
+		if is_timer_over:
+			death_info_label.text = "The 16-hour mission window expired before Dropship SAR escaped into orbit.\nSector Seed: %d | Deploy again to generate a brand-new valley seed." % world_sector.world_seed
+		else:
+			death_info_label.text = "Sector Seed: %d\nDeploy again to generate a brand-new valley seed." % world_sector.world_seed
 	else:
-		death_info_label.text = "Sector Seed: %d\nWaiting for Host to deploy a new sector seed..." % world_sector.world_seed
+		if is_timer_over:
+			death_info_label.text = "The 16-hour mission window expired before Dropship SAR escaped into orbit.\nSector Seed: %d | Waiting for Host to deploy a new sector seed..." % world_sector.world_seed
+		else:
+			death_info_label.text = "Sector Seed: %d\nWaiting for Host to deploy a new sector seed..." % world_sector.world_seed
 
 
 func _init_spectator_system() -> void:
@@ -3203,7 +3295,7 @@ func restart_round_new_seed() -> int:
 	_match_started = true
 	_lobby_waiting = false
 
-	var cfg := _get_session_settings()
+	var cfg := _assign_phantom_session_cfg(_get_session_settings())
 	if _is_networked_multiplayer():
 		_rpc_begin_expedition.rpc(new_seed, cfg, false)
 	else:
@@ -3219,6 +3311,10 @@ func _return_to_lobby() -> void:
 	_mission_won = false
 	_departure_launched = false
 	_all_boxes_notified = false
+	_timer_critical_notified = false
+	_timer_supernova_kill_delay = 0.0
+	if _phantom_fx != null and is_instance_valid(_phantom_fx) and _phantom_fx.has_method("reset_round"):
+		_phantom_fx.call("reset_round")
 	_loading_ready_peers.clear()
 	_loading_local_reported = false
 	_loading_barrier_wait = 0.0

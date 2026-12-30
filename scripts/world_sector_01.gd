@@ -102,9 +102,48 @@ const MIN_OUTPOST_DROPSHIP_DIST: float = 135.0
 const OASIS_BIOME_RADIUS: float = 88.0
 
 const START_TIME_HOURS: float = 6.0
-const HOURS_PER_CYCLE: float = 16.0 # 06:00 Dawn -> 22:00 Deep Night
+const HOURS_PER_CYCLE: float = 16.0 # 16-hour mission window (48m real time at 3s / game min)
 
 const ATMO_STOPS := [
+	{
+		"hour": 0.0,
+		"sky_top": Color(0.002, 0.002, 0.006),
+		"sky_horizon": Color(0.012, 0.003, 0.006),
+		"ground_horizon": Color(0.004, 0.002, 0.004),
+		"ambient": Color(0.012, 0.010, 0.018),
+		"ambient_energy": 0.010,
+		"fog": Color(0.008, 0.004, 0.007),
+		"fog_density": 0.0085,
+		"sun": Color(0.35, 0.10, 0.14),
+		"sun_energy": 0.005,
+		"bio_energy": 2.65,
+	},
+	{
+		"hour": 4.5,
+		"sky_top": Color(0.002, 0.002, 0.006),
+		"sky_horizon": Color(0.012, 0.003, 0.006),
+		"ground_horizon": Color(0.004, 0.002, 0.004),
+		"ambient": Color(0.012, 0.010, 0.018),
+		"ambient_energy": 0.010,
+		"fog": Color(0.008, 0.004, 0.007),
+		"fog_density": 0.0085,
+		"sun": Color(0.35, 0.10, 0.14),
+		"sun_energy": 0.005,
+		"bio_energy": 2.65,
+	},
+	{
+		"hour": 5.3,
+		"sky_top": Color(0.05, 0.06, 0.14),
+		"sky_horizon": Color(0.28, 0.12, 0.14),
+		"ground_horizon": Color(0.14, 0.07, 0.09),
+		"ambient": Color(0.20, 0.13, 0.16),
+		"ambient_energy": 0.24,
+		"fog": Color(0.18, 0.10, 0.12),
+		"fog_density": 0.0055,
+		"sun": Color(0.85, 0.42, 0.30),
+		"sun_energy": 0.32,
+		"bio_energy": 1.45,
+	},
 	{
 		"hour": 6.0,
 		"sky_top": Color(0.20, 0.24, 0.40),
@@ -146,29 +185,55 @@ const ATMO_STOPS := [
 	},
 	{
 		"hour": 17.5,
-		"sky_top": Color(0.16, 0.08, 0.16),
-		"sky_horizon": Color(0.72, 0.28, 0.16),
-		"ground_horizon": Color(0.38, 0.14, 0.11),
-		"ambient": Color(0.52, 0.26, 0.22),
-		"ambient_energy": 0.85,
-		"fog": Color(0.44, 0.18, 0.14),
-		"fog_density": 0.0036,
-		"sun": Color(1.0, 0.52, 0.30),
-		"sun_energy": 1.25,
-		"bio_energy": 0.95,
+		"sky_top": Color(0.14, 0.06, 0.14),
+		"sky_horizon": Color(0.68, 0.24, 0.14),
+		"ground_horizon": Color(0.34, 0.12, 0.10),
+		"ambient": Color(0.46, 0.22, 0.18),
+		"ambient_energy": 0.72,
+		"fog": Color(0.38, 0.15, 0.12),
+		"fog_density": 0.0038,
+		"sun": Color(1.0, 0.48, 0.26),
+		"sun_energy": 1.05,
+		"bio_energy": 1.15,
+	},
+	{
+		"hour": 19.0,
+		"sky_top": Color(0.003, 0.003, 0.008),
+		"sky_horizon": Color(0.018, 0.005, 0.009),
+		"ground_horizon": Color(0.006, 0.003, 0.005),
+		"ambient": Color(0.016, 0.012, 0.022),
+		"ambient_energy": 0.014,
+		"fog": Color(0.010, 0.005, 0.009),
+		"fog_density": 0.0085,
+		"sun": Color(0.40, 0.12, 0.16),
+		"sun_energy": 0.008,
+		"bio_energy": 2.55,
 	},
 	{
 		"hour": 20.5,
-		"sky_top": Color(0.015, 0.010, 0.030),
-		"sky_horizon": Color(0.12, 0.025, 0.040),
-		"ground_horizon": Color(0.05, 0.015, 0.025),
-		"ambient": Color(0.08, 0.04, 0.07),
-		"ambient_energy": 0.16,
-		"fog": Color(0.07, 0.02, 0.04),
-		"fog_density": 0.0110,
-		"sun": Color(0.55, 0.18, 0.22),
-		"sun_energy": 0.12,
-		"bio_energy": 2.4,
+		"sky_top": Color(0.002, 0.002, 0.006),
+		"sky_horizon": Color(0.012, 0.003, 0.006),
+		"ground_horizon": Color(0.004, 0.002, 0.004),
+		"ambient": Color(0.012, 0.010, 0.018),
+		"ambient_energy": 0.010,
+		"fog": Color(0.008, 0.004, 0.007),
+		"fog_density": 0.0085,
+		"sun": Color(0.35, 0.10, 0.14),
+		"sun_energy": 0.005,
+		"bio_energy": 2.65,
+	},
+	{
+		"hour": 24.0,
+		"sky_top": Color(0.002, 0.002, 0.006),
+		"sky_horizon": Color(0.012, 0.003, 0.006),
+		"ground_horizon": Color(0.004, 0.002, 0.004),
+		"ambient": Color(0.012, 0.010, 0.018),
+		"ambient_energy": 0.010,
+		"fog": Color(0.008, 0.004, 0.007),
+		"fog_density": 0.0085,
+		"sun": Color(0.35, 0.10, 0.14),
+		"sun_energy": 0.005,
+		"bio_energy": 2.65,
 	},
 ]
 
@@ -176,6 +241,9 @@ const REAL_SECONDS_PER_GAME_MINUTE: float = 3.0
 
 @export var cycle_duration_seconds: float = HOURS_PER_CYCLE * 60.0 * REAL_SECONDS_PER_GAME_MINUTE # 2880s = 1 game min / 3s real time
 @export var mission_progress: float = 0.0
+@export var start_time_hours: float = START_TIME_HOURS
+@export var without_timer: bool = false
+@export var timer_expired: bool = false
 @export var world_seed: int = 104729:
 	set(v):
 		if world_seed == v:
@@ -287,7 +355,7 @@ var _snow_particles: GPUParticles3D = null
 var _snow_far_particles: GPUParticles3D = null
 var _heat_dust_particles: GPUParticles3D = null
 var _lightning_bolt: MeshInstance3D = null
-var _next_weather_change_hour: float = START_TIME_HOURS + WEATHER_CHANGE_INTERVAL_HOURS
+var _next_weather_change_hour: float = WEATHER_CHANGE_INTERVAL_HOURS
 var _weather_schedule_rng := RandomNumberGenerator.new()
 var _last_cloud_weather_weights := PackedFloat32Array()
 var _lightning_timer: float = 8.5
@@ -386,9 +454,17 @@ func _process(delta: float) -> void:
 		_advance_manual_weather(delta)
 		_step_delayed_stalker_spawns(delta)
 	if cycle_active and not debug_time_freeze and authoritative:
-		mission_progress = minf(1.0, mission_progress + delta / maxf(1.0, cycle_duration_seconds))
+		if without_timer:
+			mission_progress += delta / maxf(1.0, cycle_duration_seconds)
+		else:
+			mission_progress = minf(1.0, mission_progress + delta / maxf(1.0, cycle_duration_seconds))
+			if mission_progress >= 1.0 and not is_dropship_ascending and not timer_expired:
+				timer_expired = true
+				exit_supernova_origin = get_sun_direction(get_time_hours()) * 2250.0
 		if not weather_locked:
 			_advance_weather_schedule()
+	if timer_expired and not is_dropship_ascending:
+		exit_supernova_blast = minf(1.0, exit_supernova_blast + delta * 1.45)
 
 	_drift_clouds(delta)
 	_update_weather_fx(delta)
@@ -411,10 +487,16 @@ func reset_cycle() -> void:
 	finish_dropship_descent_immediately()
 	cycle_active = false
 	debug_time_freeze = false
+	without_timer = false
+	timer_expired = false
+	exit_supernova_collapse = 0.0
+	exit_supernova_blast = 0.0
 	weather_locked = false
 	_manual_transition_duration = -1.0
 	lightning_flash = 0.0
 	mission_progress = 0.0
+	start_time_hours = START_TIME_HOURS
+	_next_weather_change_hour = WEATHER_CHANGE_INTERVAL_HOURS
 	_stalker_elapsed_seconds = 0.0
 	_stalker_wave_index = 0
 	_sandworm_wave_index = 0
@@ -424,12 +506,21 @@ func reset_cycle() -> void:
 		if gp != null:
 			gp.restart()
 			gp.emitting = false
+	var rain_cols: Array = get_tree().get_nodes_in_group("rain_collectors") if is_inside_tree() else []
+	for rc in rain_cols:
+		if is_instance_valid(rc) and rc.has_method("reset_empty"):
+			rc.call("reset_empty")
 	set_weather(WeatherType.CLEAR, false, true)
 	_apply_atmosphere(0.0)
 
 
-func configure_session(start_hour: float, freeze_time: bool, weather_choice: int, early_monsters: bool = false) -> void:
+func configure_session(start_hour: float, freeze_time: bool, weather_choice: int, early_monsters: bool = false, p_without_timer: bool = false) -> void:
 	_early_monster_spawn = early_monsters
+	mission_progress = 0.0
+	timer_expired = false
+	without_timer = p_without_timer
+	exit_supernova_collapse = 0.0
+	exit_supernova_blast = 0.0
 	set_time_hours(start_hour)
 	debug_time_freeze = freeze_time
 	cycle_active = not freeze_time
@@ -442,7 +533,8 @@ func configure_session(start_hour: float, freeze_time: bool, weather_choice: int
 		set_weather(WeatherType.CLEAR, false, true)
 
 func set_time_hours(hour: float) -> void:
-	# A custom time jump must not rewind or abruptly complete a weather blend.
+	# A custom time jump must not rewind or abruptly complete a weather blend,
+	# nor alter the remaining 16-hour mission timer progress.
 	var was_auto := weather_transition_state[WEATHER_START_INDEX] >= 0.0
 	var old_progress := _get_weather_linear_progress()
 	if was_auto:
@@ -454,8 +546,8 @@ func set_time_hours(hour: float) -> void:
 		else:
 			var settled := current_weather
 			current_weather = settled
-	mission_progress = clampf((hour - START_TIME_HOURS) / HOURS_PER_CYCLE, 0.0, 1.0)
-	_next_weather_change_hour = get_time_hours() + WEATHER_CHANGE_INTERVAL_HOURS
+	start_time_hours = fposmod(hour - get_raw_elapsed_hours(), 24.0)
+	_next_weather_change_hour = get_raw_elapsed_hours() + WEATHER_CHANGE_INTERVAL_HOURS
 	_sync_weather_emitters()
 	_apply_atmosphere(mission_progress)
 
@@ -463,7 +555,7 @@ func set_time_hours(hour: float) -> void:
 func set_weather(w: int, lock_weather: bool = true, initialize: bool = false, transition_seconds: float = -1.0) -> void:
 	var target := clampi(w, WeatherType.CLEAR, WeatherType.FOGGY)
 	weather_locked = lock_weather
-	_next_weather_change_hour = get_time_hours() + WEATHER_CHANGE_INTERVAL_HOURS
+	_next_weather_change_hour = get_raw_elapsed_hours() + WEATHER_CHANGE_INTERVAL_HOURS
 	if initialize:
 		# The initial preset for a new mission is not a change of active weather.
 		_manual_transition_duration = -1.0
@@ -525,15 +617,14 @@ func _advance_manual_weather(delta: float) -> void:
 
 
 func _advance_weather_schedule() -> void:
-	var hour := get_time_hours()
-	var end_hour := START_TIME_HOURS + HOURS_PER_CYCLE
+	var elapsed := get_raw_elapsed_hours()
 	# The scheduled time is when the next weather is FULLY established.
 	# Start its 20-minute blend before the exact two-hour boundary.
-	while hour + 0.00001 >= _next_weather_change_hour - WEATHER_TRANSITION_HOURS and _next_weather_change_hour <= end_hour + 0.00001:
+	while elapsed + 0.00001 >= _next_weather_change_hour - WEATHER_TRANSITION_HOURS and (without_timer or _next_weather_change_hour <= HOURS_PER_CYCLE + 0.00001):
 		var previous := current_weather
 		var next_weather := (previous + _weather_schedule_rng.randi_range(1, WEATHER_KIND_COUNT - 1)) % WEATHER_KIND_COUNT
-		var start_hour := _next_weather_change_hour - WEATHER_TRANSITION_HOURS
-		weather_transition_state = _make_weather_state(_single_weather_weights(previous), next_weather, start_hour, 0.0)
+		var start_elapsed := _next_weather_change_hour - WEATHER_TRANSITION_HOURS
+		weather_transition_state = _make_weather_state(_single_weather_weights(previous), next_weather, start_elapsed, 0.0)
 		_next_weather_change_hour += WEATHER_CHANGE_INTERVAL_HOURS
 		if previous != WeatherType.THUNDERSTORM and next_weather == WeatherType.THUNDERSTORM:
 			_lightning_timer = _weather_rng.randf_range(6.0, 12.5)
@@ -545,7 +636,7 @@ func _get_weather_linear_progress() -> float:
 		return clampf(weather_transition_state[WEATHER_PROGRESS_INDEX], 0.0, 1.0)
 	if start_hour < 0.0:
 		return 1.0
-	return clampf((get_time_hours() - start_hour) / WEATHER_TRANSITION_HOURS, 0.0, 1.0)
+	return clampf((get_raw_elapsed_hours() - start_hour) / WEATHER_TRANSITION_HOURS, 0.0, 1.0)
 
 
 func get_weather_blend() -> float:
@@ -615,20 +706,42 @@ func get_lightning_strike_interval_triggered(force_strike: bool = false) -> Dict
 	return best_result
 
 
+func get_raw_elapsed_hours() -> float:
+	return maxf(0.0, mission_progress) * HOURS_PER_CYCLE
+
+
+func get_remaining_hours() -> float:
+	if without_timer:
+		return -1.0
+	return maxf(0.0, HOURS_PER_CYCLE - get_raw_elapsed_hours())
+
+
+func get_formatted_remaining_time() -> String:
+	if without_timer:
+		return "Unlimited"
+	var rem_h := get_remaining_hours()
+	if rem_h <= 0.0001:
+		return "00:00"
+	var rem_mins := maxi(1, int(ceil(rem_h * 60.0)))
+	return "%02d:%02d" % [rem_mins / 60, rem_mins % 60]
+
+
 func get_time_hours() -> float:
-	return START_TIME_HOURS + clampf(mission_progress, 0.0, 1.0) * HOURS_PER_CYCLE
+	return fposmod(start_time_hours + get_raw_elapsed_hours(), 24.0)
 
 
 func get_formatted_time() -> String:
-	var total_minutes := int(floor(get_time_hours() * 60.0 + 0.0001))
-	var hh := (total_minutes / 60) % 24
+	var total_minutes := int(floor(get_time_hours() * 60.0 + 0.0001)) % 1440
+	var hh := total_minutes / 60
 	var mm := total_minutes % 60
 	return "%02d:%02d" % [hh, mm]
 
 
 func get_phase_label() -> String:
 	var h := get_time_hours()
-	if h < 7.5:
+	if h < 5.0:
+		return "Midnight"
+	elif h < 7.5:
 		return "Dawn"
 	elif h < 11.0:
 		return "Morning"
@@ -2116,6 +2229,19 @@ func _attach_outpost_roof_beacon(outpost_node: Node3D) -> void:
 	outpost_node.add_child(beacon)
 
 
+func _ground_outpost_rain_collector(outpost_node: Node3D) -> void:
+	if outpost_node == null:
+		return
+	var rc := outpost_node.get_node_or_null("RainCollector") as Node3D
+	if rc == null:
+		return
+	var wp := outpost_node.transform * Vector3(3.95, 0.0, 0.65)
+	var gy := sample_height(wp.x, wp.z)
+	rc.position = Vector3(3.95, gy - outpost_node.position.y, 0.65)
+	if rc.has_method("reset_empty"):
+		rc.call("reset_empty")
+
+
 func _place_outpost_and_actors(rng: RandomNumberGenerator) -> void:
 	_survivor_avoid_points.clear()
 	if _procedural_outposts != null:
@@ -2132,6 +2258,7 @@ func _place_outpost_and_actors(rng: RandomNumberGenerator) -> void:
 		research_outpost.position = outpost_origin
 		research_outpost.rotation = Vector3(0.0, _outpost_yaw, 0.0)
 		_attach_outpost_roof_beacon(research_outpost)
+		_ground_outpost_rain_collector(research_outpost)
 
 	var template := _outpost_template if _outpost_template != null else research_outpost
 	for i in range(1, outposts.size()):
@@ -2162,6 +2289,7 @@ func _place_outpost_and_actors(rng: RandomNumberGenerator) -> void:
 			clone.rotation = Vector3(0.0, float(op["yaw"]), 0.0)
 			_attach_outpost_roof_beacon(clone)
 			outposts_node.add_child(clone)
+			_ground_outpost_rain_collector(clone)
 
 	if survivor2 != null:
 		var spos := _pick_clear_ring_point(rng, 45.0, 260.0, 14.0, 2.5)
@@ -2220,7 +2348,7 @@ func _step_delayed_stalker_spawns(delta: float) -> void:
 	var elapsed_game_hours := _stalker_elapsed_seconds / maxf(1.0, secs_per_game_hour)
 	# Also advance with the in-game clock once the post-landing grace has passed (covers fast-forward/Custom hours).
 	if _stalker_elapsed_seconds >= STALKER_MIN_POST_LANDING_GRACE_SEC and not debug_time_freeze:
-		elapsed_game_hours = maxf(elapsed_game_hours, get_time_hours() - START_TIME_HOURS)
+		elapsed_game_hours = maxf(elapsed_game_hours, get_raw_elapsed_hours())
 
 	while _stalker_wave_index < STALKER_WAVE_HOURS.size() and elapsed_game_hours >= STALKER_WAVE_HOURS[_stalker_wave_index]:
 		var min_r := 60.0 + float(_stalker_wave_index) * 20.0
@@ -2232,7 +2360,8 @@ func _step_delayed_stalker_spawns(delta: float) -> void:
 		_spawn_delayed_sandworm()
 		_sandworm_wave_index += 1
 
-	if not _stalker_night_spawned and _stalker_wave_index >= STALKER_WAVE_HOURS.size() and get_time_hours() >= STALKER_NIGHT_BONUS_HOUR and _stalker_elapsed_seconds >= STALKER_MIN_POST_LANDING_GRACE_SEC:
+	var cur_h := get_time_hours()
+	if not _stalker_night_spawned and _stalker_wave_index >= STALKER_WAVE_HOURS.size() and (cur_h >= STALKER_NIGHT_BONUS_HOUR or cur_h < 5.0) and _stalker_elapsed_seconds >= STALKER_MIN_POST_LANDING_GRACE_SEC:
 		_stalker_night_spawned = true
 		_spawn_delayed_stalker(75.0, 440.0)
 
@@ -3517,7 +3646,8 @@ func _rebuild_fireflies(rng: RandomNumberGenerator) -> void:
 
 
 func _update_fireflies_for_hour(hour: float) -> void:
-	_firefly_activity = smoothstep(17.8, 19.0, hour)
+	var h := fposmod(hour, 24.0)
+	_firefly_activity = maxf(smoothstep(17.8, 19.0, h), 1.0 - smoothstep(4.6, 5.8, h))
 	if _firefly_mat != null:
 		_firefly_mat.set_shader_parameter("firefly_activity", _firefly_activity)
 	if _procedural_fireflies != null:
@@ -3716,56 +3846,57 @@ func _weather_atmosphere_profile(base: Dictionary, weather_type: int) -> Diction
 	var fog_d: float = base["fog_d"]
 	var sun_col: Color = base["sun_col"]
 	var sun_e: float = base["sun_e"]
+	var night_tint := clampf(amb_e / 0.55, 0.025, 1.0)
 	match weather_type:
 		WeatherType.HOT:
-			sky_top = sky_top.lerp(Color(0.54, 0.34, 0.16), 0.55)
-			sky_horizon = sky_horizon.lerp(Color(0.98, 0.64, 0.28), 0.72)
-			ground_horizon = ground_horizon.lerp(Color(0.68, 0.38, 0.18), 0.68)
-			amb_col = amb_col.lerp(Color(0.84, 0.56, 0.32), 0.55)
-			fog_col = fog_col.lerp(Color(0.86, 0.54, 0.26), 0.75)
+			sky_top = sky_top.lerp(Color(0.54, 0.34, 0.16) * night_tint, 0.55)
+			sky_horizon = sky_horizon.lerp(Color(0.98, 0.64, 0.28) * night_tint, 0.72)
+			ground_horizon = ground_horizon.lerp(Color(0.68, 0.38, 0.18) * night_tint, 0.68)
+			amb_col = amb_col.lerp(Color(0.84, 0.56, 0.32) * night_tint, 0.55)
+			fog_col = fog_col.lerp(Color(0.86, 0.54, 0.26) * night_tint, 0.75)
 			fog_d = maxf(fog_d, 0.0058)
 			sun_col = sun_col.lerp(Color(1.0, 0.80, 0.44), 0.70)
 			sun_e *= 1.38
 		WeatherType.RAIN:
-			sky_top = sky_top.lerp(Color(0.11, 0.15, 0.22), 0.74)
-			sky_horizon = sky_horizon.lerp(Color(0.24, 0.30, 0.38), 0.76)
-			ground_horizon = ground_horizon.lerp(Color(0.14, 0.18, 0.24), 0.74)
-			amb_col = amb_col.lerp(Color(0.32, 0.40, 0.50), 0.66)
+			sky_top = sky_top.lerp(Color(0.11, 0.15, 0.22) * night_tint, 0.74)
+			sky_horizon = sky_horizon.lerp(Color(0.24, 0.30, 0.38) * night_tint, 0.76)
+			ground_horizon = ground_horizon.lerp(Color(0.14, 0.18, 0.24) * night_tint, 0.74)
+			amb_col = amb_col.lerp(Color(0.32, 0.40, 0.50) * night_tint, 0.66)
 			amb_e *= 0.82
-			fog_col = fog_col.lerp(Color(0.22, 0.28, 0.35), 0.78)
+			fog_col = fog_col.lerp(Color(0.22, 0.28, 0.35) * night_tint, 0.78)
 			fog_d = maxf(fog_d, 0.0105)
 			sun_col = sun_col.lerp(Color(0.60, 0.70, 0.82), 0.65)
 			sun_e *= 0.42
 		WeatherType.THUNDERSTORM:
-			sky_top = sky_top.lerp(Color(0.05, 0.07, 0.12), 0.85).lerp(Color(0.72, 0.84, 1.0), lightning_flash * 0.72)
-			sky_horizon = sky_horizon.lerp(Color(0.14, 0.18, 0.26), 0.84).lerp(Color(0.84, 0.92, 1.0), lightning_flash * 0.76)
-			ground_horizon = ground_horizon.lerp(Color(0.08, 0.10, 0.15), 0.82).lerp(Color(0.48, 0.58, 0.72), lightning_flash * 0.55)
-			amb_col = amb_col.lerp(Color(0.22, 0.28, 0.40), 0.74).lerp(Color(0.78, 0.88, 1.0), lightning_flash * 0.65)
+			sky_top = sky_top.lerp(Color(0.05, 0.07, 0.12) * night_tint, 0.85).lerp(Color(0.72, 0.84, 1.0), lightning_flash * 0.72)
+			sky_horizon = sky_horizon.lerp(Color(0.14, 0.18, 0.26) * night_tint, 0.84).lerp(Color(0.84, 0.92, 1.0), lightning_flash * 0.76)
+			ground_horizon = ground_horizon.lerp(Color(0.08, 0.10, 0.15) * night_tint, 0.82).lerp(Color(0.48, 0.58, 0.72), lightning_flash * 0.55)
+			amb_col = amb_col.lerp(Color(0.22, 0.28, 0.40) * night_tint, 0.74).lerp(Color(0.78, 0.88, 1.0), lightning_flash * 0.65)
 			amb_e = amb_e * 0.64 + lightning_flash * 2.15
-			fog_col = fog_col.lerp(Color(0.13, 0.17, 0.24), 0.84).lerp(Color(0.68, 0.80, 0.96), lightning_flash * 0.65)
+			fog_col = fog_col.lerp(Color(0.13, 0.17, 0.24) * night_tint, 0.84).lerp(Color(0.68, 0.80, 0.96), lightning_flash * 0.65)
 			fog_d = maxf(fog_d, 0.0135)
 			sun_col = sun_col.lerp(Color(0.72, 0.84, 1.0), 0.80)
 			sun_e = sun_e * 0.26 + lightning_flash * 5.6
 		WeatherType.SNOW:
-			sky_top = sky_top.lerp(Color(0.42, 0.50, 0.62), 0.70)
-			sky_horizon = sky_horizon.lerp(Color(0.74, 0.80, 0.88), 0.78)
-			ground_horizon = ground_horizon.lerp(Color(0.56, 0.64, 0.74), 0.74)
-			amb_col = amb_col.lerp(Color(0.68, 0.76, 0.86), 0.72)
-			amb_e = maxf(amb_e * 1.12, 0.52)
-			fog_col = fog_col.lerp(Color(0.70, 0.78, 0.86), 0.80)
+			sky_top = sky_top.lerp(Color(0.42, 0.50, 0.62) * night_tint, 0.70)
+			sky_horizon = sky_horizon.lerp(Color(0.74, 0.80, 0.88) * night_tint, 0.78)
+			ground_horizon = ground_horizon.lerp(Color(0.56, 0.64, 0.74) * night_tint, 0.74)
+			amb_col = amb_col.lerp(Color(0.68, 0.76, 0.86) * night_tint, 0.72)
+			amb_e = amb_e * 1.12
+			fog_col = fog_col.lerp(Color(0.70, 0.78, 0.86) * night_tint, 0.80)
 			fog_d = maxf(fog_d, 0.0130)
 			sun_col = sun_col.lerp(Color(0.84, 0.90, 0.98), 0.70)
 			sun_e *= 0.68
 		WeatherType.FOGGY:
-			sky_top = sky_top.lerp(Color(0.32, 0.38, 0.42), 0.78)
-			sky_horizon = sky_horizon.lerp(Color(0.50, 0.56, 0.60), 0.85)
-			ground_horizon = ground_horizon.lerp(Color(0.40, 0.46, 0.50), 0.84)
-			amb_col = amb_col.lerp(Color(0.48, 0.54, 0.58), 0.76)
-			amb_e *= 0.90
-			fog_col = fog_col.lerp(Color(0.48, 0.55, 0.58), 0.88)
-			fog_d = maxf(fog_d, 0.0420)
-			sun_col = sun_col.lerp(Color(0.76, 0.82, 0.86), 0.65)
-			sun_e *= 0.45
+			sky_top = sky_top.lerp(Color(0.03, 0.04, 0.05) * night_tint, 0.92)
+			sky_horizon = sky_horizon.lerp(Color(0.06, 0.075, 0.09) * night_tint, 0.92)
+			ground_horizon = ground_horizon.lerp(Color(0.035, 0.045, 0.055) * night_tint, 0.92)
+			amb_col = amb_col.lerp(Color(0.07, 0.085, 0.10) * night_tint, 0.90)
+			amb_e *= 0.10
+			fog_col = fog_col.lerp(Color(0.055, 0.07, 0.085) * night_tint, 0.92)
+			fog_d = maxf(fog_d, 0.0380)
+			sun_col = sun_col.lerp(Color(0.28, 0.34, 0.38), 0.80)
+			sun_e *= 0.06
 
 	return {"sky_top": sky_top, "sky_horizon": sky_horizon, "ground_horizon": ground_horizon, "amb_col": amb_col, "amb_e": amb_e, "fog_col": fog_col, "fog_d": fog_d, "sun_col": sun_col, "sun_e": sun_e}
 

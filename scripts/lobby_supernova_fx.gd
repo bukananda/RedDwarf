@@ -100,9 +100,11 @@ func reset_idle(hour: float = -1.0, world_sector: Node = null) -> void:
 func step_idle(t: float) -> void:
 	var day_apex := 0.0
 	var night_dim := 0.0
-	if _current_hour <= 18.5:
+	if _current_hour >= 5.5 and _current_hour <= 18.5:
 		var day_arc := clampf((_current_hour - 6.0) / 12.5, 0.0, 1.0)
 		day_apex = sin(day_arc * PI)
+	elif _current_hour < 5.5:
+		night_dim = clampf((5.5 - _current_hour) / 3.5, 0.0, 1.0)
 	else:
 		night_dim = clampf((_current_hour - 18.5) / 3.5, 0.0, 1.0)
 	if _star_core != null:
